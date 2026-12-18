@@ -1,0 +1,42 @@
+# Aperçu du site pour Nicolas : https://<compte>.github.io/TFBS/ (non indexé, formulaire désactivé).
+# Construit et publié à chaque envoi sur main, ou à la main depuis l'onglet Actions.
+# Modèle : https://docs.astro.build/en/guides/deploy/github/ (versions relevées le 17/12/2026).
+name: Aperçu GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Une seule publication à la fois ; un nouvel envoi remplace celui qui attend.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+      - name: Construire l'aperçu (base /TFBS, noindex, sans PHP)
+        uses: withastro/action@v6
+        with:
+          node-version: 24
+          build-cmd: npm run build:apercu
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publier sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
