@@ -14,8 +14,8 @@ import controleConstruction from './integrations/controle-construction.mjs';
 const APERCU = process.env.PUBLIC_APERCU === 'true';
 
 // Compte GitHub d'Ewan. Dans GitHub Actions, GITHUB_REPOSITORY_OWNER le donne tout seul.
-// En local : remplacer « compte-github » par le nom donné par « gh auth status ». À CONFIRMER
-const COMPTE_GITHUB = (process.env.GITHUB_REPOSITORY_OWNER ?? 'compte-github').toLowerCase();
+// En local : le compte connecté avec « gh auth login » le 18/12/2026.
+const COMPTE_GITHUB = (process.env.GITHUB_REPOSITORY_OWNER ?? 'ewanguillemin-lab').toLowerCase();
 // Nom du dépôt GitHub, mêmes majuscules : c'est le chemin de l'aperçu (https://<compte>.github.io/TFBS/).
 const DEPOT = 'TFBS';
 
