@@ -9,6 +9,7 @@ import photoBandeau from '../assets/photos/porteur-forestier-grue-chargement-gru
 import photoDeroule from '../assets/photos/grimpeur-elagueur-pin-lierre.jpg';
 import BandeauDevis from '../components/BandeauDevis.astro';
 import Bouton from '../components/Bouton.astro';
+import BoutonAppeler from '../components/BoutonAppeler.astro';
 import CarteMetier from '../components/CarteMetier.astro';
 import Deroule from '../components/Deroule.astro';
 import Icone from '../components/Icone.astro';
@@ -16,7 +17,7 @@ import Photo from '../components/Photo.astro';
 import TitreSection from '../components/TitreSection.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { apercu } from '../lib/apercu';
-import { entreprise, lienTelephone } from '../lib/donnees-entreprise';
+import { entreprise } from '../lib/donnees-entreprise';
 import { lien } from '../lib/lien';
 import { pages } from '../lib/pages';
 
@@ -47,26 +48,16 @@ const defilant = ['Broyage forestier', 'Abattage', 'Débardage', 'Démontage', '
         grands terrains.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <Bouton href={lien(pages.devis.chemin)} large>Demander un devis</Bouton>
-        <Bouton href={lien(chantier ? pages.realisations.chemin : pages.materiel.chemin)} variante="contour" large>
-          {chantier ? 'Voir nos chantiers' : 'Voir le matériel'}
-        </Bouton>
+        <BoutonAppeler large />
+        <Bouton href={lien(pages.devis.chemin)} variante="contour" large>Demander un devis</Bouton>
       </div>
       <ul class="confiance mt-14 flex flex-wrap items-center gap-x-10 gap-y-3 border-t border-sciure/25 pt-6">
         <li>{entreprise.zone.regions.join(' et ')}</li>
         <li>Devis sur visite du terrain</li>
         <li>
-          {
-            entreprise.telephone ? (
-              <a href={lienTelephone(entreprise.telephone)} class="confiance-lien">
-                <Icone nom="telephone" class="size-4" /> {entreprise.telephone}
-              </a>
-            ) : (
-              <a href={lien(pages.devis.chemin)} class="confiance-lien">
-                Parlons de votre chantier <Icone nom="fleche" class="size-4" />
-              </a>
-            )
-          }
+          <a href={lien(chantier ? pages.realisations.chemin : pages.materiel.chemin)} class="confiance-lien">
+            {chantier ? 'Voir nos chantiers' : 'Voir le matériel'} <Icone nom="fleche" class="size-4" />
+          </a>
         </li>
       </ul>
     </div>

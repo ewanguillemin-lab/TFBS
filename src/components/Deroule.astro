@@ -3,9 +3,10 @@
  * « Comment ça se passe » : contact, visite du terrain et devis, chantier (devis sur visite, Ewan le 18/12/2026).
  * Remplace les blocs « Ils nous font confiance » des pages « Vous êtes » : il pousse le visiteur à appeler.
  */
+import { entreprise } from '../lib/donnees-entreprise';
 import { lien } from '../lib/lien';
 import { pages } from '../lib/pages';
-import Bouton from './Bouton.astro';
+import BoutonAppeler from './BoutonAppeler.astro';
 
 interface Props {
   titre?: string;
@@ -13,7 +14,12 @@ interface Props {
 
 const { titre = 'Devis sur visite' } = Astro.props;
 const etapes = [
-  { titre: 'Vous nous contactez', texte: 'Par téléphone ou en ligne, photos du terrain à l’appui.' },
+  {
+    titre: 'Vous nous appelez',
+    texte: entreprise.telephone
+      ? `Au ${entreprise.telephone}, ou en ligne avec des photos du terrain.`
+      : 'Par téléphone ou en ligne, photos du terrain à l’appui.',
+  },
   { titre: 'Nous venons voir le terrain', texte: 'Puis vous recevez votre devis.' },
   { titre: 'Nous réalisons le chantier', texte: 'Avec le matériel adapté, jusqu’au terrain propre.' },
 ];
@@ -37,8 +43,9 @@ const etapes = [
       ))
     }
   </ol>
-  <div class="mt-10" data-apparition>
-    <Bouton href={lien(pages.devis.chemin)} variante="foret" large>Parler de votre chantier</Bouton>
+  <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4" data-apparition>
+    <BoutonAppeler variante="foret" large />
+    <a href={lien(pages.devis.chemin)} class="lien-fleche">Ou décrivez votre chantier en ligne →</a>
   </div>
 </div>
 

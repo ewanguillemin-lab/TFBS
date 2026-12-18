@@ -1,0 +1,46 @@
+---
+/**
+ * Bouton « Appeler le 06 … » : c'est ce que font la plupart des visiteurs, il passe en premier (Ewan, 18/12/2026).
+ * Sans numéro, rien n'est affiché (marque invisible Manque, bloquante pour build:final).
+ *   court : le numéro seul, sans « Appeler le ».
+ */
+import { entreprise, lienTelephone } from '../lib/donnees-entreprise';
+import Bouton from './Bouton.astro';
+import Icone from './Icone.astro';
+import Manque from './Manque.astro';
+
+interface Props {
+  variante?: 'orange' | 'contour' | 'contour-fonce' | 'foret';
+  large?: boolean;
+  court?: boolean;
+  class?: string;
+}
+
+const { variante = 'orange', large = false, court = false, class: classe } = Astro.props;
+const telephone = entreprise.telephone;
+---
+
+{
+  telephone ? (
+    <Bouton
+      href={lienTelephone(telephone)}
+      variante={variante}
+      large={large}
+      class={['bouton-appeler', classe].filter(Boolean).join(' ')}
+    >
+      <Icone nom="telephone" class="size-5 shrink-0" />
+      {court ? telephone : `Appeler le ${telephone}`}
+    </Bouton>
+  ) : (
+    <Manque>Téléphone</Manque>
+  )
+}
+
+<style>
+  /* Le numéro se lit d'un coup d'œil : un peu plus grand que les autres boutons. */
+  :global(.bouton-appeler) {
+    font-size: 1.0625rem;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+</style>

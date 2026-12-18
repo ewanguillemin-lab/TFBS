@@ -28,6 +28,14 @@ const annee = new Date().getFullYear();
           <span class="sr-only">, retour à l’accueil</span>
         </a>
         <p>Broyage forestier, abattage, débardage, démontage et élagage dans le {entreprise.zone.formule}.</p>
+        {
+          entreprise.telephone && (
+            <a href={lienTelephone(entreprise.telephone)} class="pied-telephone">
+              <Icone nom="telephone" class="size-6 shrink-0" />
+              {entreprise.telephone}
+            </a>
+          )
+        }
         <a href={lien(pages.devis.chemin)} class="lien-fleche">
           Demander un devis <Icone nom="fleche" class="size-4" />
         </a>
@@ -98,6 +106,21 @@ const annee = new Date().getFullYear();
 </footer>
 
 <style>
+  .pied-telephone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--color-orange-chantier);
+    font-weight: 800;
+    font-size: 1.625rem;
+    line-height: 1.1;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .pied-telephone:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
   .pied {
     padding-block: 3.5rem 2rem;
     font-size: 0.9375rem;

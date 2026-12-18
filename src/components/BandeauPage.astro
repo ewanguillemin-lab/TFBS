@@ -1,12 +1,13 @@
 ---
 /**
  * Haut des pages intérieures : fond clair (plus de grand aplat vert, Ewan le 18/12/2026), fil d'Ariane, surtitre,
- * H1, intro courte, boutons, photo à droite. Sans photo, le texte prend toute la largeur.
+ * H1, intro courte, boutons (l'appel d'abord, puis le devis), photo à droite. Sans photo, le texte prend toute la largeur.
  * La photo arrive avec un léger zoom arrière (CSS) : elle est affichée tout de suite, rien ne retarde la page.
  */
 import { lien } from '../lib/lien';
 import { pages, type Page } from '../lib/pages';
 import Bouton from './Bouton.astro';
+import BoutonAppeler from './BoutonAppeler.astro';
 import FilAriane from './FilAriane.astro';
 import Photo from './Photo.astro';
 
@@ -19,9 +20,12 @@ interface Props {
   boutonSecondaire?: { texte: string; href: string };
   /** false : pas de bouton devis (page devis elle-même, merci…). */
   boutonDevis?: boolean;
+  /** false : pas de bouton d'appel (pages légales). Par défaut, comme le bouton devis. */
+  boutonAppeler?: boolean;
 }
 
 const { page, ariane, surtitre, intro, photo, boutonSecondaire, boutonDevis = true } = Astro.props;
+const boutonAppeler = Astro.props.boutonAppeler ?? boutonDevis;
 ---
 
 <section class="bandeau-page">
@@ -33,19 +37,22 @@ const { page, ariane, surtitre, intro, photo, boutonSecondaire, boutonDevis = tr
       {intro && <p class="chapo mt-6 max-w-2xl">{intro}</p>}
       <slot />
       {
-        (boutonDevis || boutonSecondaire) && (
+        (boutonAppeler || boutonDevis) && (
           <div class="mt-8 flex flex-wrap gap-3">
+            {boutonAppeler && <BoutonAppeler large />}
             {boutonDevis && (
-              <Bouton href={lien(pages.devis.chemin)} large>
+              <Bouton href={lien(pages.devis.chemin)} variante="contour-fonce" large>
                 Demander un devis
               </Bouton>
             )}
-            {boutonSecondaire && (
-              <Bouton href={boutonSecondaire.href} variante="contour-fonce" large>
-                {boutonSecondaire.texte}
-              </Bouton>
-            )}
           </div>
+        )
+      }
+      {
+        boutonSecondaire && (
+          <a href={boutonSecondaire.href} class="lien-fleche mt-6">
+            {boutonSecondaire.texte} →
+          </a>
         )
       }
     </div>

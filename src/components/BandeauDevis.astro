@@ -1,8 +1,14 @@
 ---
-/** Bande orange de fin de page : « Un chantier à prévoir ? » (maquettes 1 et 2). */
+/**
+ * Bande orange de fin de page : « Un chantier à prévoir ? », le numéro en très gros (on appelle d'abord,
+ * Ewan le 18/12/2026), puis la demande de devis en ligne.
+ */
+import { entreprise, lienTelephone } from '../lib/donnees-entreprise';
 import { lien } from '../lib/lien';
 import { pages } from '../lib/pages';
 import Bouton from './Bouton.astro';
+import Icone from './Icone.astro';
+import Manque from './Manque.astro';
 
 interface Props {
   titre?: string;
@@ -10,20 +16,65 @@ interface Props {
 }
 
 const { titre = 'Un chantier à prévoir ?', texte } = Astro.props;
+const telephone = entreprise.telephone;
 ---
 
 <section class="bandeau-devis section" aria-labelledby="bandeau-devis-titre">
-  <div class="conteneur flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-    <div class="max-w-3xl" data-apparition>
+  <div class="conteneur grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
+    <div class="max-w-2xl" data-apparition>
       <h2 id="bandeau-devis-titre" class="titre-2">{titre}</h2>
       {texte && <p class="chapo mt-4 text-vert-foret">{texte}</p>}
     </div>
-    <Bouton href={lien(pages.devis.chemin)} variante="foret" large class="shrink-0">Demander un devis</Bouton>
+    <div class="flex flex-col items-start gap-5" data-apparition>
+      {
+        telephone ? (
+          <a href={lienTelephone(telephone)} class="bandeau-telephone">
+            <span class="surtitre">Appelez-nous</span>
+            <span class="bandeau-numero">
+              <Icone nom="telephone" class="size-8 shrink-0" />
+              {telephone}
+            </span>
+          </a>
+        ) : (
+          <Manque>Téléphone</Manque>
+        )
+      }
+      <Bouton href={lien(pages.devis.chemin)} variante="foret" large>
+        {telephone ? 'Ou demandez un devis en ligne' : 'Demander un devis'}
+      </Bouton>
+    </div>
   </div>
 </section>
 
 <style>
   .bandeau-devis {
     background-color: var(--color-orange-chantier);
+  }
+  .bandeau-telephone {
+    display: grid;
+    gap: 0.375rem;
+    color: var(--color-vert-foret);
+    text-decoration: none;
+  }
+  .bandeau-telephone .surtitre {
+    color: var(--color-vert-foret);
+  }
+  .bandeau-numero {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 800;
+    font-size: clamp(2rem, 1.25rem + 3vw, 3.25rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .bandeau-telephone:hover .bandeau-numero {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.15em;
+  }
+  .bandeau-telephone:focus-visible {
+    outline-color: var(--color-vert-foret);
   }
 </style>
