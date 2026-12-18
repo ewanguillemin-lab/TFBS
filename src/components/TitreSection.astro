@@ -11,7 +11,7 @@ interface Props {
 const { surtitre, titre, intro, class: classe, id } = Astro.props;
 ---
 
-<header class:list={['max-w-3xl', classe]}>
+<header class:list={['max-w-3xl', classe]} data-apparition>
   <p class="surtitre">{surtitre}</p>
   <h2 class="titre-2 mt-3" id={id}>{titre}</h2>
   {intro && <p class="chapo mt-4">{intro}</p>}

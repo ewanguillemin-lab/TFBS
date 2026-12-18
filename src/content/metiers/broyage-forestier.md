@@ -11,6 +11,7 @@ boutonSecondaire: { texte: Voir le matériel, page: materiel }
 blocs:
   surtitre: Ce qu’on broie
   titre: De la souche à la friche complète
+  intro: "Débroussaillage, défrichement avant travaux, réouverture de parcelles laissées à l’abandon : le broyeur forestier réduit la végétation, les rémanents et les souches en broyat."
   cartes:
     - titre: Souches
       texte: Broyage des souches sur les terrains à dégager.

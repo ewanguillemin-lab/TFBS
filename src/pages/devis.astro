@@ -1,11 +1,13 @@
 ---
 /** Demande de devis chantier (maquette 3) : formulaire à gauche, déroulé et téléphone à droite. */
+import photoGrimpeur from '../assets/photos/grimpeur-elagueur-pin-lierre.jpg';
 import AConfirmer from '../components/AConfirmer.astro';
 import BandeauPage from '../components/BandeauPage.astro';
 import Etapes from '../components/Etapes.astro';
 import FormulaireDevis from '../components/FormulaireDevis.astro';
 import Icone from '../components/Icone.astro';
 import Manque from '../components/Manque.astro';
+import Photo from '../components/Photo.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { entreprise, lienTelephone } from '../lib/donnees-entreprise';
 import { pages } from '../lib/pages';
@@ -52,6 +54,12 @@ const suite = [
           </p>
           {entreprise.horaires && <p class="mt-2">{entreprise.horaires}</p>}
         </div>
+        <Photo
+          src={photoGrimpeur}
+          alt="Grimpeur-élagueur encordé sur un pin couvert de lierre"
+          sizes="(min-width: 75rem) 22rem, (min-width: 64rem) 30vw, 100vw"
+          class="hidden aspect-[4/5] w-full object-cover lg:block"
+        />
       </aside>
     </div>
   </section>

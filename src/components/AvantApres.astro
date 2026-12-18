@@ -1,0 +1,118 @@
+---
+/**
+ * Comparateur avant / après d'un même terrain (broyage forestier). Prêt, à utiliser quand Nicolas aura
+ * deux photos du même endroit, prises sous le même angle. Aucune pour l'instant.
+ *
+ * La poignée est un vrai curseur (input range) posé sur les photos : on la glisse à la souris ou au doigt,
+ * on la règle au clavier avec les flèches, et les lecteurs d'écran l'annoncent. Ce n'est pas une animation :
+ * c'est le visiteur qui la commande, elle reste donc active quand il a demandé moins d'animations.
+ *
+ *   <AvantApres avant={{ src, alt }} apres={{ src, alt }} legende="Parcelle à Arzal, avant et après broyage." />
+ */
+import Photo from './Photo.astro';
+
+interface Props {
+  avant: { src: ImageMetadata; alt: string };
+  apres: { src: ImageMetadata; alt: string };
+  legende?: string;
+}
+
+const { avant, apres, legende } = Astro.props;
+const tailles = '(min-width: 75rem) 70rem, 100vw';
+---
+
+<figure class="avant-apres">
+  <div class="cadre" style="--position: 50%">
+    <Photo src={apres.src} alt={apres.alt} sizes={tailles} class="aspect-[16/10] w-full object-cover" />
+    <div class="avant">
+      <Photo src={avant.src} alt={avant.alt} sizes={tailles} class="aspect-[16/10] w-full object-cover" />
+    </div>
+    <span class="etiquette left-3" aria-hidden="true">Avant</span>
+    <span class="etiquette right-3" aria-hidden="true">Après</span>
+    <span class="poignee" aria-hidden="true"></span>
+    <input
+      type="range"
+      min="0"
+      max="100"
+      value="50"
+      aria-label="Comparer le terrain avant et après : vers la droite, plus d’avant"
+      aria-valuetext="Moitié avant, moitié après"
+    />
+  </div>
+  {legende && <figcaption class="mt-3 text-[0.9375rem]">{legende}</figcaption>}
+</figure>
+
+<style>
+  .cadre {
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+  }
+  .avant {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--position)) 0 0);
+  }
+  .etiquette {
+    position: absolute;
+    top: 0.75rem;
+    padding: 0.25rem 0.625rem;
+    background: var(--color-vert-foret);
+    font-family: var(--font-libelle);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-sciure);
+  }
+  .poignee {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--position);
+    width: 3px;
+    translate: -50% 0;
+    background: var(--color-orange-chantier);
+    pointer-events: none;
+  }
+  .poignee::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.75rem;
+    height: 2.75rem;
+    translate: -50% -50%;
+    border: 3px solid var(--color-vert-foret);
+    background:
+      linear-gradient(90deg, transparent 30%, var(--color-vert-foret) 30% 38%, transparent 38% 62%, var(--color-vert-foret) 62% 70%, transparent 70%)
+        center / 60% 40% no-repeat,
+      var(--color-orange-chantier);
+  }
+  .cadre:has(input:focus-visible) .poignee::after {
+    outline: 3px solid var(--color-sciure);
+    outline-offset: 2px;
+  }
+  /* Le curseur couvre toute la photo : un clic n'importe où y place la poignée. */
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+</style>
+
+<script>
+  for (const curseur of document.querySelectorAll<HTMLInputElement>('.avant-apres input')) {
+    const cadre = curseur.parentElement!;
+    const suivre = () => {
+      const valeur = Number(curseur.value);
+      cadre.style.setProperty('--position', `${valeur}%`);
+      curseur.setAttribute('aria-valuetext', `${valeur} % avant, ${100 - valeur} % après`);
+    };
+    curseur.addEventListener('input', suivre);
+  }
+</script>

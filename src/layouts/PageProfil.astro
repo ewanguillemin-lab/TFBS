@@ -35,7 +35,7 @@ const page = pages[cle];
   <section class="section">
     <div class="conteneur">
       <TitreSection surtitre="Nos interventions" titre="Ce que TFBS fait pour vous" />
-      <ul class="mt-10 grid gap-4 sm:grid-cols-2">
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2" data-cascade>
         {
           profil.interventions.map((intervention) => (
             <li class="relative flex flex-col border border-trait bg-white p-6 hover:border-vert-foret">

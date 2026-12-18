@@ -29,7 +29,7 @@ const chantiers = await getCollection('realisations', ({ data }) => data.accordC
     <div class="conteneur">
       {
         chantiers.length > 0 ? (
-          <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" data-cascade>
             {chantiers.map((chantier) => (
               <li class="relative">
                 <Photo

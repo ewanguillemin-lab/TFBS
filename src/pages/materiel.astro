@@ -24,7 +24,7 @@ const machines = (await getCollection('materiel')).sort((a, b) => a.data.ordre -
   <AConfirmer texte="porteur vert vif à 6 roues (photo du bandeau) : est-il à TFBS ? Et le porte-engin ? (point ouvert n°6)" />
 
   <section class="section">
-    <div class="conteneur grid gap-6 md:grid-cols-2">
+    <div class="conteneur grid gap-6 md:grid-cols-2" data-cascade>
       {machines.map((machine) => <FicheMachine machine={machine} titre="h2" />)}
     </div>
   </section>

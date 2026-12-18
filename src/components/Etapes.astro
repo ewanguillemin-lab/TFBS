@@ -22,7 +22,7 @@ const { etapes, variante = 'sombre' } = Astro.props;
 
 {
   variante === 'sombre' ? (
-    <ol class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <ol class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4" data-cascade>
       {etapes.map((etape, index) => (
         <li class="border-t-[3px] border-orange-chantier pt-5">
           <p class="surtitre">Étape {index + 1}</p>
@@ -33,7 +33,7 @@ const { etapes, variante = 'sombre' } = Astro.props;
       ))}
     </ol>
   ) : (
-    <ol class="mt-8 grid gap-5">
+    <ol class="mt-8 grid gap-5" data-cascade>
       {etapes.map((etape, index) => (
         <li class="flex gap-4">
           <span

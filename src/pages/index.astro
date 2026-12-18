@@ -44,7 +44,7 @@ const methode = [
 
 <BaseLayout page={page}>
   <!-- Bandeau : photo du porteur forestier, comme la maquette. Vidéo du broyeur quand elle existera. -->
-  <section class="bandeau fond-fonce">
+  <section class="bandeau fond-fonce" data-parallaxe="fond">
     <Photo src={photoBandeau} alt="" sizes="100vw" class="bandeau-photo" prioritaire />
     <div class="bandeau-voile" aria-hidden="true"></div>
     <div class="conteneur relative pb-10 pt-16 sm:pt-24 lg:pb-12 lg:pt-28">
@@ -86,7 +86,7 @@ const methode = [
         titre="Quatre métiers, du broyage à l’élagage"
         intro="Du broyage forestier au démontage d’arbres délicats, TFBS prend en charge le chantier jusqu’au terrain propre."
       />
-      <ul class="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+      <ul class="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4" data-cascade>
         {metiers.map((metier) => <CarteMetier metier={metier} vedette={metier.data.page === 'broyage'} />)}
       </ul>
       <p class="mt-8 text-[0.9375rem]">
@@ -97,12 +97,14 @@ const methode = [
 
   <section class="section bg-sable">
     <div class="conteneur grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-      <Photo
-        src={photoMethode}
-        alt="Démontage d’un grand pin à la grue entre deux maisons"
-        sizes="(min-width: 75rem) 34rem, (min-width: 64rem) 45vw, 100vw"
-        class="aspect-[4/5] w-full object-cover"
-      />
+      <div class="overflow-hidden" data-parallaxe="cadre">
+        <Photo
+          src={photoMethode}
+          alt="Démontage d’un grand pin à la grue entre deux maisons"
+          sizes="(min-width: 75rem) 34rem, (min-width: 64rem) 45vw, 100vw"
+          class="aspect-[4/5] w-full object-cover"
+        />
+      </div>
       <div>
         <TitreSection surtitre="Notre façon de travailler" titre="Un chantier préparé, un terrain rendu propre" />
         <Etapes etapes={methode} variante="clair" />
@@ -117,7 +119,7 @@ const methode = [
   <section class="section">
     <div class="conteneur">
       <TitreSection surtitre="Vous êtes" titre="Des chantiers pour les pros et les grands terrains" />
-      <ul class="mt-10 grid gap-8 md:grid-cols-3">
+      <ul class="mt-10 grid gap-8 md:grid-cols-3" data-cascade>
         {
           profilsPros.map(({ data: profil }) => (
             <li class="relative border-t-[3px] border-vert-foret pt-5">
@@ -146,7 +148,7 @@ const methode = [
         <TitreSection surtitre="Le matériel" titre="Des machines pour les gros chantiers" />
         <a href={lien(pages.materiel.chemin)} class="lien-fleche">Tout le matériel →</a>
       </div>
-      <ul class="mt-10 grid gap-6 md:grid-cols-3">
+      <ul class="mt-10 grid gap-6 md:grid-cols-3" data-cascade>
         {
           machines.map(({ data: machine }) => (
             <li class="flex flex-col border border-trait bg-white">
@@ -181,7 +183,7 @@ const methode = [
               Voir le chantier →
             </a>
           </div>
-          <ul class="mt-10 grid gap-6 sm:grid-cols-3">
+          <ul class="mt-10 grid gap-6 sm:grid-cols-3" data-cascade>
             {chantier.data.photos
               .filter((photo) => photo.accueil)
               .map((photo) => (

@@ -8,6 +8,6 @@ interface Props {
 const { liste, class: classe } = Astro.props;
 ---
 
-<ul class:list={['flex flex-wrap gap-2', classe]}>
+<ul class:list={['flex flex-wrap gap-2', classe]} data-cascade>
   {liste.map((etiquette) => <li class="bg-sable px-3.5 py-2 text-[0.9375rem] font-semibold text-vert-foret">{etiquette}</li>)}
 </ul>

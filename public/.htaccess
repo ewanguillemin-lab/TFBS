@@ -1,0 +1,55 @@
+# Réglages Apache du site tfbs.fr chez OVH (offre Perso). Copié tel quel dans dist/ par « npm run build ».
+# Retiré automatiquement de l'aperçu GitHub Pages (integrations/controle-construction.mjs).
+# À envoyer seulement quand le certificat SSL d'OVH est actif : tout le trafic de tfbs.fr passe alors en HTTPS.
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+# Une adresse mal orthographiée donne la page 404, pas une page « ressemblante » choisie par le serveur.
+<IfModule mod_speling.c>
+  CheckSpelling Off
+</IfModule>
+
+# Une seule adresse pour le site : https://tfbs.fr, sans « www ».
+# La condition sur le nom laisse fonctionner l'adresse provisoire d'OVH pendant les tests.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteCond %{HTTP_HOST} ^(www\.)?tfbs\.fr$ [NC]
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://tfbs.fr%{REQUEST_URI} [R=301,L,NE]
+</IfModule>
+
+# Types récents, pas toujours connus du serveur.
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Le site ne s'affiche pas dans la page d'un autre, et le formulaire n'envoie qu'ici.
+  Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
+
+  # Pages : toujours revérifiées, une correction est donc visible tout de suite.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Fichiers d'Astro : leur nom change avec leur contenu, ils se gardent un an. Icônes et image de partage : une semaine.
+  <IfModule mod_setenvif.c>
+    SetEnvIf Request_URI "^/_astro/" FICHIER_ASTRO
+    <FilesMatch "\.(avif|webp|svg|png|jpg|ico|css|js|woff2)$">
+      Header set Cache-Control "public, max-age=604800" env=!FICHIER_ASTRO
+      Header set Cache-Control "public, max-age=31536000, immutable" env=FICHIER_ASTRO
+    </FilesMatch>
+  </IfModule>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/javascript application/javascript application/json application/xml text/xml image/svg+xml
+  </IfModule>
+</IfModule>

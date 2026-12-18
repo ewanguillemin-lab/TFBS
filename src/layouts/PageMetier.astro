@@ -77,7 +77,7 @@ const autres = metiersPrincipaux.filter((autre) => autre !== page);
       <section class="section bg-sable">
         <div class="conteneur">
           <TitreSection surtitre="Le matériel" titre={machines.length > 1 ? 'Les machines du chantier' : machines[0]!.data.nom} />
-          <div class="mt-10 grid gap-6 md:grid-cols-2">
+          <div class="mt-10 grid gap-6 md:grid-cols-2" data-cascade>
             {machines.map((machine) => (
               <FicheMachine machine={machine} />
             ))}
@@ -105,7 +105,7 @@ const autres = metiersPrincipaux.filter((autre) => autre !== page);
     <div class="conteneur grid gap-14 lg:grid-cols-2 lg:gap-16">
       {
         metier.pourQui && (
-          <div>
+          <div data-apparition>
             <p class="surtitre">Pour qui</p>
             <h2 class="titre-2 mt-3">{metier.pourQui.titre}</h2>
             <Etiquettes liste={metier.pourQui.tags} class="mt-8" />

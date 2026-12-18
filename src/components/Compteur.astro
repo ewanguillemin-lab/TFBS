@@ -1,0 +1,28 @@
+---
+/**
+ * Chiffre clé qui compte jusqu'à sa valeur quand il arrive à l'écran (animations : data-compteur).
+ * À utiliser SEULEMENT avec un chiffre donné par Nicolas (règle absolue de CLAUDE.md). Aucun pour l'instant.
+ * Sans JavaScript ou avec moins d'animations, la vraie valeur s'affiche directement ; les lecteurs d'écran la lisent une fois.
+ *
+ *   <Compteur valeur={2019} libelle="Année de création" sansSeparateur />
+ */
+interface Props {
+  valeur: number;
+  /** Unité après le chiffre : « ha », « chantiers »… */
+  suffixe?: string;
+  libelle: string;
+  /** Pour une année : « 2019 » et non « 2 019 ». */
+  sansSeparateur?: boolean;
+}
+
+const { valeur, suffixe, libelle, sansSeparateur = false } = Astro.props;
+const texte = sansSeparateur ? String(valeur) : new Intl.NumberFormat('fr-FR').format(valeur);
+---
+
+<div data-compteur={sansSeparateur ? undefined : valeur}>
+  <p class="font-libelle text-5xl font-bold leading-none text-orange-texte lg:text-6xl">
+    <span class="sr-only">{texte}{suffixe && ` ${suffixe}`}</span>
+    <span aria-hidden="true"><span data-valeur>{texte}</span>{suffixe && ` ${suffixe}`}</span>
+  </p>
+  <p class="mt-2 text-[0.9375rem] font-semibold text-vert-foret">{libelle}</p>
+</div>

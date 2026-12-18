@@ -22,7 +22,7 @@ const cartes = Astro.props.cartes.filter((carte) => carte.texte !== null || aper
 
 {
   cartes.length > 0 && (
-    <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-cascade>
       {cartes.map((carte) => (
         <li class="border border-trait bg-white p-6">
           <h3 class="titre-3">{carte.titre}</h3>

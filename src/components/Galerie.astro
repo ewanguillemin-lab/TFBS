@@ -9,7 +9,7 @@ interface Props {
 const { photos } = Astro.props;
 ---
 
-<ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+<ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-cascade>
   {
     photos.map((photo) => (
       <li>

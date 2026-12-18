@@ -12,6 +12,7 @@ boutonSecondaire: { texte: Voir le matériel, page: materiel }
 blocs:
   surtitre: Ce qu’on fait
   titre: De l’arbre sur pied aux grumes chargées
+  intro: "Exploitation forestière d’une parcelle, coupe d’arbres, bois à sortir d’un terrain difficile : TFBS abat, façonne et sort les bois."
   cartes:
     - titre: Abattage
       texte: Abattage des arbres à exploiter ou à retirer.
