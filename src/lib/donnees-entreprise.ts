@@ -19,8 +19,8 @@ export const entreprise = {
   creation: '2019-01-11',
   anneeCreation: 2019,
 
-  /** À CONFIRMER (point ouvert n°4) : numéro à afficher, au format « 06 12 34 56 78 ». */
-  telephone: null as string | null,
+  /** Téléphone de Nicolas, donné par Ewan le 18/12/2026, au format affiché (espaces). */
+  telephone: '06 48 05 65 23' as string | null,
   /** À CONFIRMER (point ouvert n°4) : WhatsApp, même format. */
   whatsapp: null as string | null,
   /** À CONFIRMER (point ouvert n°4) : proposition contact@tfbs.fr, adresse créée avec l'hébergement OVH. */

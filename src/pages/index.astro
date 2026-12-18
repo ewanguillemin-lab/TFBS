@@ -16,7 +16,7 @@ import Photo from '../components/Photo.astro';
 import TitreSection from '../components/TitreSection.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { apercu } from '../lib/apercu';
-import { entreprise } from '../lib/donnees-entreprise';
+import { entreprise, lienTelephone } from '../lib/donnees-entreprise';
 import { lien } from '../lib/lien';
 import { pages } from '../lib/pages';
 
@@ -56,9 +56,17 @@ const defilant = ['Broyage forestier', 'Abattage', 'Débardage', 'Démontage', '
         <li>{entreprise.zone.regions.join(' et ')}</li>
         <li>Devis sur visite du terrain</li>
         <li>
-          <a href={lien(pages.devis.chemin)} class="confiance-lien">
-            Parlons de votre chantier <Icone nom="fleche" class="size-4" />
-          </a>
+          {
+            entreprise.telephone ? (
+              <a href={lienTelephone(entreprise.telephone)} class="confiance-lien">
+                <Icone nom="telephone" class="size-4" /> {entreprise.telephone}
+              </a>
+            ) : (
+              <a href={lien(pages.devis.chemin)} class="confiance-lien">
+                Parlons de votre chantier <Icone nom="fleche" class="size-4" />
+              </a>
+            )
+          }
         </li>
       </ul>
     </div>
