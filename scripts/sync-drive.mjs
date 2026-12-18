@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Synchronise sources/drive/ avec le zip du Google Drive « TFBS site internet ».
-// Adapté de ../Dr.Home-site/scripts/sync-drive.mjs. Aucune dépendance (Node 22 ou plus).
+// Aucune dépendance (Node 22 ou plus).
 //
 // Utilisation :
 //   node scripts/sync-drive.mjs              prend le zip « TFBS site internet-*.zip » le plus récent de Téléchargements

@@ -1,5 +1,4 @@
-// Typographie française appliquée au texte visible de chaque page (voir src/middleware.ts),
-// reprise du site Dr.Home :
+// Typographie française appliquée au texte visible de chaque page (voir src/middleware.ts) :
 // espaces insécables, apostrophes courbes. Les textes peuvent donc être saisis avec des espaces simples.
 
 const INSECABLE = '\u00A0';

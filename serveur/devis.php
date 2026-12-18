@@ -1,7 +1,6 @@
 <?php
 // Reçoit la demande de devis de tfbs.fr et l'envoie par e-mail à TFBS, avec le SMTP de l'hébergement OVH.
 // Appelé par public/devis.php. Rien n'est enregistré, sauf un compteur d'envois anonyme (voir envoiAutorise).
-// Repris de l'approche du site Dr.Home (même auteur), adapté aux champs d'un chantier forestier.
 declare(strict_types=1);
 
 use PHPMailer\PHPMailer\PHPMailer;
