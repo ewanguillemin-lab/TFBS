@@ -1,9 +1,9 @@
 ---
 /**
  * Politique de confidentialité (RGPD) : données du formulaire de devis, base légale, destinataires, durée, droits.
- * Aucun cookie, aucun traceur (décision du 17/12/2026). Durée de conservation : à fixer avec Nicolas.
+ * Aucun cookie, aucun traceur (décision du 17/12/2026). Durée de conservation : 3 ans après le dernier contact
+ * (recommandation de la CNIL pour les prospects), validée par Ewan le 18/12/2026.
  */
-import AConfirmer from '../components/AConfirmer.astro';
 import BandeauPage from '../components/BandeauPage.astro';
 import Manque from '../components/Manque.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -16,7 +16,6 @@ const page = pages.confidentialite;
 
 <BaseLayout page={page} ariane={[page]}>
   <BandeauPage page={page} ariane={[page]} surtitre="Informations légales" boutonDevis={false} />
-  <AConfirmer texte="durée de conservation des demandes de devis (proposition : 3 ans après le dernier contact, recommandation de la CNIL pour les prospects)" />
 
   <section class="section">
     <div class="conteneur texte-legal">
@@ -48,8 +47,8 @@ const page = pages.confidentialite;
 
       <h2>Durée de conservation</h2>
       <p>
-        Vos données sont gardées le temps de traiter votre demande et de suivre le chantier, puis supprimées.
-        <Manque>Durée de conservation précise</Manque>
+        Vos données sont conservées 3 ans après notre dernier échange, puis supprimées. Si un chantier est réalisé,
+        les informations reprises sur le devis et la facture sont conservées le temps imposé par la loi.
       </p>
 
       <h2>Protection contre les envois abusifs</h2>

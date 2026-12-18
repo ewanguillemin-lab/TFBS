@@ -23,8 +23,8 @@ export const entreprise = {
   telephone: '06 48 05 65 23' as string | null,
   /** À CONFIRMER (point ouvert n°4) : WhatsApp, même format. */
   whatsapp: null as string | null,
-  /** À CONFIRMER (point ouvert n°4) : proposition contact@tfbs.fr, adresse créée avec l'hébergement OVH. */
-  email: null as string | null,
+  /** Validé par Ewan le 18/12/2026. Adresse à créer avec l'hébergement OVH avant la mise en ligne. */
+  email: 'contact@tfbs.fr' as string | null,
   /** À CONFIRMER (point ouvert n°4) : horaires d'appel. */
   horaires: null as string | null,
 
