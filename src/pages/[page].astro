@@ -1,0 +1,58 @@
+---
+/**
+ * Pages d'attente, le temps de l'étape 4 : chaque page du menu existe déjà avec son vrai title,
+ * sa description et son H1, pour que tous les liens fonctionnent et soient vérifiés.
+ * Dès qu'une vraie page est écrite dans src/pages/, retirer sa clé de la liste ci-dessous.
+ */
+import Bouton from '../components/Bouton.astro';
+import FilAriane from '../components/FilAriane.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { lien } from '../lib/lien';
+import { pages, type CleDePage } from '../lib/pages';
+
+export function getStaticPaths() {
+  const enPreparation: CleDePage[] = [
+    'broyage',
+    'abattageDebardage',
+    'demontage',
+    'elagage',
+    'boisChauffage',
+    'collectivites',
+    'entreprises',
+    'agriculteursForestiers',
+    'particuliers',
+    'materiel',
+    'realisations',
+    'zone',
+    'entreprise',
+    'devis',
+    'contact',
+    'merci',
+    'mentionsLegales',
+    'confidentialite',
+  ];
+  return enPreparation.map((cle) => ({ params: { page: pages[cle].chemin.replace(/\/$/, '') }, props: { cle } }));
+}
+
+const page = pages[Astro.props.cle as CleDePage];
+---
+
+<BaseLayout page={page} ariane={[page]}>
+  <section class="fond-fonce section">
+    <div class="conteneur">
+      <FilAriane chemin={[page]} />
+      <p class="surtitre mt-10">{page.titre}</p>
+      <h1 class="titre-2 mt-3 max-w-4xl">{page.h1}</h1>
+      <p class="chapo mt-6 max-w-2xl">Page en cours de rédaction.</p>
+      {
+        page !== pages.devis && (
+          <div class="mt-8">
+            <Bouton href={lien(pages.devis.chemin)} large>
+              Demander un devis
+            </Bouton>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -12,6 +12,7 @@
     "dev:apercu": "node scripts/avec-apercu.mjs dev",
     "build": "astro build",
     "build:apercu": "node scripts/avec-apercu.mjs build",
+    "build:final": "node scripts/construction-finale.mjs",
     "preview": "astro preview",
     "preview:apercu": "node scripts/avec-apercu.mjs preview",
     "check": "astro check",

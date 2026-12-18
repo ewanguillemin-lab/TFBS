@@ -1,0 +1,108 @@
+---
+/**
+ * Mise en page commune : référencement (title, description, canonique, Open Graph), JSON-LD,
+ * noindex sur l'aperçu GitHub Pages, en-tête, pied de page et barre mobile.
+ *
+ *   <BaseLayout page={pages.broyage} ariane={[pages.broyage]}> … </BaseLayout>
+ */
+import { Font } from 'astro:assets';
+import BarreMobile from '../components/BarreMobile.astro';
+import EnTete from '../components/EnTete.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Pied from '../components/Pied.astro';
+import { apercu } from '../lib/apercu';
+import { entreprise } from '../lib/donnees-entreprise';
+import { ficheEntreprise, ficheSite, filAriane } from '../lib/donnees-structurees';
+import { lien, urlAbsolue } from '../lib/lien';
+import type { Page } from '../lib/pages';
+import '../styles/global.css';
+
+interface Props {
+  page: Page;
+  /** Pages du fil d'Ariane après l'accueil (la dernière est la page affichée). Absent sur l'accueil. */
+  ariane?: readonly Page[];
+}
+
+const { page, ariane } = Astro.props;
+const accueil = page.chemin === '';
+// Aperçu : rien n'est indexé. Version finale : tout l'est, sauf /merci/ et la page 404.
+const indexer = !apercu && page.indexer !== false;
+const canonique = urlAbsolue(page.chemin);
+const image = urlAbsolue('og-image-1200x630.png');
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{page.title}</title>
+    <meta name="description" content={page.description} />
+    {!indexer && <meta name="robots" content="noindex, nofollow" />}
+    {indexer && <link rel="canonical" href={canonique} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={entreprise.nom} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    {indexer && <meta property="og:url" content={canonique} />}
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo TFBS, Travaux Forestiers Bretagne Sud" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href={lien('favicon.ico')} sizes="32x32" />
+    <link rel="icon" href={lien('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={lien('apple-touch-icon.png')} />
+    <meta name="theme-color" content="#14251c" />
+
+    <Font cssVariable="--police-archivo" preload={[{ weight: '800' }, { weight: '400' }]} />
+    <Font cssVariable="--police-barlow-condensed" />
+
+    <JsonLd donnees={ficheEntreprise()} />
+    {accueil && <JsonLd donnees={ficheSite()} />}
+    {ariane && ariane.length > 0 && <JsonLd donnees={filAriane(ariane)} />}
+    {/* Données propres à une page : Service, FAQPage… */}
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#contenu" class="lien-evitement">Aller au contenu</a>
+    <EnTete />
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+    <Pied />
+    <BarreMobile />
+  </body>
+</html>
+
+<style>
+  body {
+    /* Place pour la barre fixe Appeler / Devis du téléphone. */
+    padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+    @media (width >= 48rem) {
+      padding-bottom: 0;
+    }
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  .lien-evitement {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 50;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--color-orange-chantier);
+    color: var(--color-vert-foret);
+    font-weight: 700;
+    translate: 0 -200%;
+  }
+  .lien-evitement:focus {
+    translate: 0 0;
+  }
+</style>

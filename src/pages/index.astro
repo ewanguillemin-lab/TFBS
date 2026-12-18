@@ -1,30 +1,53 @@
 ---
-// Page provisoire de l'étape 2 (socle) : sert à vérifier les deux constructions.
-// Elle sera remplacée par la vraie page d'accueil à l'étape 4.
-import '../styles/global.css';
-import { Font } from 'astro:assets';
-import { apercu } from '../lib/apercu';
+// Accueil provisoire de l'étape 3 (mise en page commune) : il sert à régler l'en-tête, le pied et les styles.
+// La vraie page d'accueil, bloc par bloc (plan-site.md), arrive à l'étape 4.
+import Bouton from '../components/Bouton.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { lien } from '../lib/lien';
+import { metiers, pages } from '../lib/pages';
+
+const page = pages.accueil;
 ---
 
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {apercu && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="icon" type="image/svg+xml" href={lien('favicon.svg')} />
-    <link rel="icon" href={lien('favicon.ico')} sizes="32x32" />
-    <link rel="apple-touch-icon" href={lien('apple-touch-icon.png')} />
-    <Font cssVariable="--font-archivo" preload={[{ weight: '800' }]} />
-    <Font cssVariable="--font-barlow-condensed" />
-    <title>TFBS, travaux forestiers à Arzal (Morbihan)</title>
-  </head>
-  <body style="font-family: var(--font-archivo); margin: 2rem;">
-    <p style="font-family: var(--font-barlow-condensed); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;">
-      Travaux forestiers · Arzal (56)
-    </p>
-    <h1 style="font-weight: 800;">TFBS : site en construction</h1>
-    <p>{apercu ? 'Aperçu GitHub Pages' : 'Version tfbs.fr'}</p>
-    <p><a href={lien('robots.txt')}>robots.txt</a></p>
-  </body>
-</html>
+<BaseLayout page={page}>
+  <section class="fond-fonce section">
+    <div class="conteneur">
+      <h1>
+        <span class="surtitre mb-5 block">{page.h1}</span>
+        <span class="titre-1 block">Gros chantiers. <br />Terrain net.</span>
+      </h1>
+      <p class="chapo mt-6 max-w-xl">
+        Broyage forestier, abattage et débardage, abattage par démontage et élagage. Pour les collectivités, les
+        entreprises et les grands terrains.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Bouton href={lien(pages.devis.chemin)} large>Demander un devis</Bouton>
+        <Bouton href={lien(pages.realisations.chemin)} variante="contour" large>Voir nos chantiers</Bouton>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <p class="surtitre">Prestations</p>
+      <h2 class="titre-2 mt-3">Page d’accueil en préparation</h2>
+      <p class="chapo mt-4 max-w-2xl">
+        La mise en page commune est en place. Les blocs de la page d’accueil arrivent à l’étape suivante.
+      </p>
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          metiers.map((metier) => (
+            <li>
+              <a href={lien(metier.chemin)} class="lien-fleche">
+                {metier.titre} →
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-10">
+        <Bouton href={lien(pages.devis.chemin)} variante="foret">Parler de votre chantier</Bouton>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

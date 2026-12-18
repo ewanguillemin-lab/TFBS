@@ -1,0 +1,178 @@
+---
+/**
+ * Pied de page (maquette 1) : marque, Prestations, Vous êtes, Contact, puis la ligne légale.
+ * Bois de chauffage et particuliers y figurent en dernier, sans mise en avant.
+ */
+import logo from '../assets/logo/TFBS-logo-entete-negatif.svg';
+import { entreprise, lienTelephone } from '../lib/donnees-entreprise';
+import { lien } from '../lib/lien';
+import { metiers, pages, profils } from '../lib/pages';
+import Icone from './Icone.astro';
+import Manque from './Manque.astro';
+
+const colonnes = [
+  { titre: 'Prestations', liens: [...metiers, pages.boisChauffage] },
+  { titre: 'Vous êtes', liens: profils },
+];
+const liensBas = [pages.entreprise, pages.mentionsLegales, pages.confidentialite];
+const annee = new Date().getFullYear();
+---
+
+<footer class="pied fond-fonce">
+  <div class="conteneur">
+    <div class="pied-grille">
+      <div class="pied-marque">
+        <a href={lien(pages.accueil.chemin)} class="marque">
+          <img src={logo.src} width={logo.width} height={logo.height} alt="TFBS" class="h-9 w-auto" loading="lazy" />
+          <span class="marque-nom">Travaux forestiers <br />Bretagne Sud</span>
+          <span class="sr-only">, retour à l’accueil</span>
+        </a>
+        <p>
+          Entreprise de travaux forestiers créée en {entreprise.anneeCreation}, basée à {entreprise.commune} dans le
+          {entreprise.departement}.
+        </p>
+        <a href={lien(pages.zone.chemin)} class="lien-fleche">
+          Zone d’intervention <Icone nom="fleche" class="size-4" />
+        </a>
+      </div>
+
+      {
+        colonnes.map((colonne) => (
+          <nav aria-label={colonne.titre}>
+            <p class="surtitre">{colonne.titre}</p>
+            <ul class="pied-liste">
+              {colonne.liens.map((page) => (
+                <li>
+                  <a href={lien(page.chemin)}>{page.titre}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+
+      <div>
+        <p class="surtitre">Contact</p>
+        <ul class="pied-liste">
+          <li>
+            {
+              entreprise.telephone ? (
+                <a href={lienTelephone(entreprise.telephone)}>{entreprise.telephone}</a>
+              ) : (
+                <Manque>Téléphone</Manque>
+              )
+            }
+          </li>
+          <li>
+            {entreprise.email ? <a href={`mailto:${entreprise.email}`}>{entreprise.email}</a> : <Manque>E-mail</Manque>}
+          </li>
+          <li>{entreprise.commune} ({entreprise.codePostal}), {entreprise.departement}</li>
+          <li>
+            <a href={lien(pages.contact.chemin)}>Page contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pied-bas">
+      <p>© {annee} {entreprise.nom} · {entreprise.nomComplet}</p>
+      <ul>
+        {
+          liensBas.map((page) => (
+            <li>
+              <a href={lien(page.chemin)}>{page.titre}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pied {
+    padding-block: 3.5rem 2rem;
+    font-size: 0.9375rem;
+    @media (width >= 64rem) {
+      padding-block: 4.5rem 2.5rem;
+    }
+  }
+
+  .pied-grille {
+    display: grid;
+    gap: 2.5rem 2rem;
+    @media (width >= 40rem) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (width >= 64rem) {
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    }
+  }
+
+  .pied-marque {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: 1.25rem;
+    @media (width >= 40rem) and (width < 64rem) {
+      grid-column: 1 / -1;
+    }
+  }
+  .pied-marque p {
+    max-width: 22rem;
+  }
+
+  .marque {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-sciure);
+    text-decoration: none;
+  }
+  .marque-nom {
+    padding-left: 1rem;
+    border-left: 1px solid color-mix(in srgb, var(--color-sciure) 35%, transparent);
+    font-weight: 600;
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .surtitre {
+    margin-bottom: 0.75rem;
+  }
+
+  .pied-liste {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  a:not(.marque, .lien-fleche) {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:not(.marque, .lien-fleche):hover {
+    color: var(--color-sciure);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .pied-bas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-sciure) 18%, transparent);
+    font-size: 0.8125rem;
+    color: color-mix(in srgb, var(--color-sciure) 65%, transparent);
+  }
+  .pied-bas ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+</style>

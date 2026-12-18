@@ -1,0 +1,68 @@
+---
+/**
+ * Barre fixe en bas de l'écran sur téléphone (maquette 4) : Appeler (vert forêt) / Demander un devis (orange).
+ * Tant que le numéro n'est pas connu, « Appeler » mène à la page contact et la construction le signale.
+ */
+import { entreprise, lienTelephone } from '../lib/donnees-entreprise';
+import { lien } from '../lib/lien';
+import { pages } from '../lib/pages';
+import Icone from './Icone.astro';
+
+const telephone = entreprise.telephone;
+---
+
+<div class="barre-mobile" role="group" aria-label="Contact rapide">
+  {
+    telephone ? (
+      <a href={lienTelephone(telephone)} class="barre-appeler">
+        <Icone nom="telephone" />
+        Appeler
+      </a>
+    ) : (
+      <a href={lien(pages.contact.chemin)} class="barre-appeler" data-manque="Téléphone">
+        <Icone nom="telephone" />
+        Appeler
+      </a>
+    )
+  }
+  <a href={lien(pages.devis.chemin)} class="barre-devis">Demander un devis</a>
+</div>
+
+<style>
+  .barre-mobile {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-bottom: env(safe-area-inset-bottom);
+    background-color: var(--color-vert-foret);
+    box-shadow: 0 -0.25rem 1.25rem rgb(0 0 0 / 0.18);
+    @media (width >= 48rem) {
+      display: none;
+    }
+  }
+
+  .barre-mobile a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.75rem;
+    padding-inline: 0.75rem;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .barre-appeler {
+    color: var(--color-sciure);
+  }
+
+  .barre-devis {
+    background-color: var(--color-orange-chantier);
+    color: var(--color-vert-foret);
+  }
+</style>

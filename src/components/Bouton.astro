@@ -1,0 +1,74 @@
+---
+/**
+ * Bouton-lien aux angles droits, comme sur les maquettes.
+ *   orange   : plein orange chantier, texte vert forêt (l'action principale : le devis)
+ *   contour  : contour clair sur fond sombre ou photo (« Voir nos chantiers »)
+ *   foret    : plein vert forêt sur fond clair (« Parler de votre chantier »)
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  variante?: 'orange' | 'contour' | 'foret';
+  /** Pleine largeur sur téléphone (bandeaux), largeur du texte ensuite. */
+  large?: boolean;
+}
+
+const { variante = 'orange', large = false, class: classe, ...attributs } = Astro.props;
+---
+
+<a class:list={['bouton', `bouton-${variante}`, large && 'bouton-large', classe]} {...attributs}><slot /></a>
+
+<style>
+  .bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid transparent;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      background-color 0.15s ease-out,
+      border-color 0.15s ease-out,
+      color 0.15s ease-out;
+  }
+
+  .bouton-orange {
+    background-color: var(--color-orange-chantier);
+    color: var(--color-vert-foret);
+  }
+  .bouton-orange:hover {
+    background-color: #e68a45;
+  }
+
+  .bouton-contour {
+    border-color: color-mix(in srgb, var(--color-sciure) 85%, transparent);
+    color: var(--color-sciure);
+  }
+  .bouton-contour:hover {
+    background-color: var(--color-sciure);
+    color: var(--color-vert-foret);
+  }
+
+  .bouton-foret {
+    background-color: var(--color-vert-foret);
+    color: var(--color-sciure);
+  }
+  .bouton-foret:hover {
+    background-color: var(--color-sapin);
+  }
+
+  @media (width < 40rem) {
+    .bouton-large {
+      width: 100%;
+      justify-content: flex-start;
+      padding-inline: 1.75rem;
+    }
+  }
+</style>

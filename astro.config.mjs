@@ -22,7 +22,7 @@ const DEPOT = 'TFBS';
 /**
  * Polices auto-hébergées : fichiers des paquets @fontsource, servis depuis le site, aucun appel à Google Fonts.
  * @param {string} nom nom de la police
- * @param {string} paquet nom du paquet @fontsource (donne aussi la variable CSS --font-<paquet>)
+ * @param {string} paquet nom du paquet @fontsource (donne aussi la variable CSS --police-<paquet>)
  * @param {number[]} graisses graisses à servir
  * @typedef {{ weight: number, style: 'normal', src: [string] }} Variante
  */
@@ -30,7 +30,7 @@ function police(nom, paquet, graisses) {
   return {
     provider: fontProviders.local(),
     name: nom,
-    cssVariable: `--font-${paquet}`,
+    cssVariable: `--police-${paquet}`,
     fallbacks: ['sans-serif'],
     options: {
       // Astro attend une liste non vide : on le lui précise pour la vérification TypeScript.

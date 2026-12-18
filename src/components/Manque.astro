@@ -1,0 +1,17 @@
+---
+/**
+ * Information que Nicolas n'a pas encore donnée : affiche « [Téléphone] » surligné.
+ * Exprès dans l'aperçu, pour que Nicolas voie ce qui manque. La construction de la version finale
+ * liste chaque occurrence (attribut data-manque) : il ne doit plus en rester à la mise en ligne.
+ *
+ *   <Manque>Téléphone</Manque>
+ */
+interface Props {
+  /** Classes en plus, si besoin. */
+  class?: string;
+}
+const { class: classe } = Astro.props;
+const libelle = (await Astro.slots.render('default')).trim();
+---
+
+<span class:list={['manque', classe]} data-manque={libelle}>[{libelle}]</span>

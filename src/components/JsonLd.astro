@@ -1,0 +1,11 @@
+---
+/** Bloc de données structurées. « < » est échappé pour qu'un texte ne puisse jamais refermer la balise script. */
+interface Props {
+  donnees: Record<string, unknown>;
+}
+
+const { donnees } = Astro.props;
+const json = JSON.stringify(donnees).replace(/</g, '\\u003c');
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

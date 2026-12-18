@@ -1,0 +1,46 @@
+---
+// Page introuvable. Sur GitHub Pages comme chez OVH (.htaccess, ErrorDocument), le serveur sert ce fichier 404.html.
+import Bouton from '../components/Bouton.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { lien } from '../lib/lien';
+import { metiers, pages, type Page } from '../lib/pages';
+
+const page: Page = {
+  chemin: '404/',
+  titre: 'Page introuvable',
+  title: 'Page introuvable | TFBS',
+  description: 'Cette page n’existe pas ou plus sur le site de TFBS, entreprise de travaux forestiers à Arzal (Morbihan).',
+  h1: 'Cette page n’existe pas',
+  indexer: false,
+};
+---
+
+<BaseLayout page={page}>
+  <section class="fond-fonce section">
+    <div class="conteneur">
+      <p class="surtitre">Erreur 404</p>
+      <h1 class="titre-2 mt-3">{page.h1}</h1>
+      <p class="chapo mt-6 max-w-2xl">L’adresse est peut-être mal tapée, ou la page a changé de place.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Bouton href={lien(pages.accueil.chemin)} large>Retour à l’accueil</Bouton>
+        <Bouton href={lien(pages.devis.chemin)} variante="contour" large>Demander un devis</Bouton>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="conteneur">
+      <h2 class="titre-3">Nos prestations</h2>
+      <ul class="mt-4 grid gap-2">
+        {
+          metiers.map((metier) => (
+            <li>
+              <a href={lien(metier.chemin)} class="lien-fleche">
+                {metier.titre} →
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
