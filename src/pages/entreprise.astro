@@ -1,0 +1,92 @@
+---
+/**
+ * L'entreprise : qui est TFBS, ce qu'elle fait, fiche d'identité (registre officiel).
+ * Histoire, équipe, assurances et formations : à donner par Nicolas (points ouverts n°8 et 10).
+ */
+import photo from '../assets/photos/grimpeur-tronc-elingue-grue.jpg';
+import AConfirmer from '../components/AConfirmer.astro';
+import BandeauDevis from '../components/BandeauDevis.astro';
+import BandeauPage from '../components/BandeauPage.astro';
+import Manque from '../components/Manque.astro';
+import TitreSection from '../components/TitreSection.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { apercu } from '../lib/apercu';
+import { entreprise, legal } from '../lib/donnees-entreprise';
+import { lien } from '../lib/lien';
+import { metiers, pages } from '../lib/pages';
+
+const page = pages.entreprise;
+const dateCreation = new Date(entreprise.creation).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const fiche = [
+  { libelle: 'Raison sociale', valeur: `${legal.denomination}, EURL au capital de ${legal.capital}` },
+  { libelle: 'Création', valeur: dateCreation },
+  { libelle: 'Siège', valeur: `${entreprise.commune} (${entreprise.codePostal}), ${entreprise.departement}` },
+  { libelle: 'Gérant', valeur: entreprise.gerant },
+  { libelle: 'SIRET', valeur: legal.siret },
+  { libelle: 'Activité', valeur: 'Entreprise de travaux forestiers (code NAF 02.40Z)' },
+];
+const aDonner = ['Années de métier de Nicolas', 'Assurance RC professionnelle', 'Formations et qualifications', 'Photo de Nicolas sur un chantier'];
+---
+
+<BaseLayout page={page} ariane={[page]}>
+  <BandeauPage
+    page={page}
+    ariane={[page]}
+    surtitre="L’entreprise"
+    intro={`${entreprise.nom}, ${entreprise.nomComplet}, est une entreprise de travaux forestiers créée en ${entreprise.anneeCreation} à ${entreprise.commune}, dans le ${entreprise.departement}. Elle est dirigée par ${entreprise.gerant}.`}
+    photo={{ src: photo, alt: 'Grimpeur sur un pin, tronc élingué à la grue avant la coupe' }}
+  />
+  <AConfirmer texte={['histoire de Nicolas, années de métier (point ouvert n°10)', 'assurances, formations, certifications (point ouvert n°8)']} />
+
+  <section class="section">
+    <div class="conteneur grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <TitreSection surtitre="Nos métiers" titre="Des chantiers qui demandent de la machine">
+          <p class="chapo mt-4">
+            Parcelles et friches à broyer, arbres à abattre ou à démonter, bois à sortir : TFBS intervient pour les
+            collectivités, les entreprises, les agriculteurs et les propriétaires forestiers.
+          </p>
+        </TitreSection>
+        <ul class="mt-8 grid gap-3">
+          {
+            metiers.map((metier) => (
+              <li>
+                <a href={lien(metier.chemin)} class="lien-fleche text-base">
+                  {metier.titre} →
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        {
+          apercu && (
+            <ul class="mt-10 grid gap-2">
+              {aDonner.map((element) => (
+                <li>
+                  <Manque class="whitespace-normal">{element}</Manque>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+      <aside class="self-start border border-trait bg-white p-8">
+        <h2 class="surtitre">Fiche d’identité</h2>
+        <dl class="mt-5 grid gap-4 text-[0.9375rem]">
+          {
+            fiche.map((ligne) => (
+              <div>
+                <dt class="text-texte/80">{ligne.libelle}</dt>
+                <dd class="font-semibold text-vert-foret">{ligne.valeur}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <a href={lien(pages.mentionsLegales.chemin)} class="lien-fleche mt-6">Mentions légales →</a>
+      </aside>
+    </div>
+  </section>
+
+  <BandeauDevis titre="Rencontrons-nous" texte="Parlez-nous de votre chantier : nous vous rappelons pour en discuter." />
+  <AConfirmer texte="« nous vous rappelons » : Nicolas rappelle-t-il chaque demande ? sous quel délai ?" />
+</BaseLayout>

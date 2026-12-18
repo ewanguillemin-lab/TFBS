@@ -149,6 +149,21 @@
     color: var(--color-orange-chantier);
   }
 
+  /* Lien dans une phrase : souligné, orange texte. */
+  .lien-texte {
+    font-weight: 600;
+    color: var(--color-orange-texte);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .lien-texte:hover {
+    text-decoration-thickness: 2px;
+  }
+  .fond-fonce .lien-texte {
+    color: var(--color-orange-chantier);
+  }
+
   /*
    * Information que Nicolas n'a pas encore donnée (composant Manque) : « [Téléphone] ».
    * Visible exprès dans l'aperçu ; la version finale signale chaque occurrence à la construction.
@@ -157,5 +172,25 @@
     background-image: linear-gradient(transparent 55%, color-mix(in srgb, var(--color-orange-chantier) 35%, transparent) 55%);
     border-bottom: 1px dashed currentColor;
     white-space: nowrap;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}
+
+/* Pages légales : texte courant, titres moyens. */
+@layer components {
+  .texte-legal {
+    max-width: 48rem;
+  }
+  .texte-legal h2 {
+    margin-top: 2.5rem;
+    font-size: 1.375rem;
+    line-height: 1.2;
+  }
+  .texte-legal h2:first-child {
+    margin-top: 0;
+  }
+  .texte-legal p {
+    margin-top: 0.875rem;
   }
 }

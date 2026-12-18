@@ -1,0 +1,49 @@
+---
+/** Mentions légales (LCEN) : éditeur (registre officiel), directeur de la publication, hébergeur, propriété des contenus. */
+import BandeauPage from '../components/BandeauPage.astro';
+import Manque from '../components/Manque.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { entreprise, legal } from '../lib/donnees-entreprise';
+import { lien } from '../lib/lien';
+import { pages } from '../lib/pages';
+
+const page = pages.mentionsLegales;
+---
+
+<BaseLayout page={page} ariane={[page]}>
+  <BandeauPage page={page} ariane={[page]} surtitre="Informations légales" boutonDevis={false} />
+
+  <section class="section">
+    <div class="conteneur texte-legal">
+      <h2>Éditeur du site</h2>
+      <p>
+        {legal.denomination}, {legal.forme} au capital de {legal.capital}<br />
+        Siège : {legal.siege}<br />
+        {legal.rcs}<br />
+        SIRET : {legal.siret}<br />
+        TVA intracommunautaire : {legal.tva}<br />
+        Téléphone : {entreprise.telephone ?? <Manque>Téléphone</Manque>}<br />
+        E-mail : {entreprise.email ?? <Manque>E-mail</Manque>}
+      </p>
+
+      <h2>Directeur de la publication</h2>
+      <p>{legal.directeurPublication}</p>
+
+      <h2>Hébergeur</h2>
+      <p>{legal.hebergeur ?? <Manque>Coordonnées de l’hébergeur OVH</Manque>}</p>
+
+      <h2>Photos et contenus</h2>
+      <p>
+        Les textes et les photos de ce site appartiennent à {legal.denomination}. Ils ne peuvent pas être réutilisés sans
+        son accord écrit.
+      </p>
+
+      <h2>Données personnelles et cookies</h2>
+      <p>
+        Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Les informations envoyées par le
+        formulaire de devis sont traitées comme expliqué dans la
+        <a href={lien(pages.confidentialite.chemin)} class="lien-texte">politique de confidentialité</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

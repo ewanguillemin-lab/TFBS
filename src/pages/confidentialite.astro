@@ -1,0 +1,69 @@
+---
+/**
+ * Politique de confidentialité (RGPD) : données du formulaire de devis, base légale, destinataires, durée, droits.
+ * Aucun cookie, aucun traceur (décision du 17/12/2026). Durée de conservation : à fixer avec Nicolas.
+ */
+import AConfirmer from '../components/AConfirmer.astro';
+import BandeauPage from '../components/BandeauPage.astro';
+import Manque from '../components/Manque.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { entreprise, legal } from '../lib/donnees-entreprise';
+import { lien } from '../lib/lien';
+import { pages } from '../lib/pages';
+
+const page = pages.confidentialite;
+---
+
+<BaseLayout page={page} ariane={[page]}>
+  <BandeauPage page={page} ariane={[page]} surtitre="Informations légales" boutonDevis={false} />
+  <AConfirmer texte="durée de conservation des demandes de devis (proposition : 3 ans après le dernier contact, recommandation de la CNIL pour les prospects)" />
+
+  <section class="section">
+    <div class="conteneur texte-legal">
+      <h2>Responsable du traitement</h2>
+      <p>
+        {legal.denomination}, {legal.siege}, représentée par {legal.directeurPublication}. Contact :
+        {entreprise.email ?? <Manque>E-mail</Manque>}.
+      </p>
+
+      <h2>Données collectées</h2>
+      <p>
+        Le site ne collecte des données que par le <a href={lien(pages.devis.chemin)} class="lien-texte">formulaire de
+        devis</a> : votre profil, les prestations souhaitées, la commune et la description du chantier, les photos que
+        vous joignez, votre nom, votre téléphone et, si vous le donnez, votre e-mail.
+      </p>
+
+      <h2>Pourquoi</h2>
+      <p>
+        Ces informations servent uniquement à répondre à votre demande et à établir un devis (mesures précontractuelles
+        prises à votre demande, article 6.1.b du RGPD). Elles ne sont ni vendues, ni cédées, ni utilisées pour de la
+        publicité.
+      </p>
+
+      <h2>Destinataires</h2>
+      <p>
+        La demande est envoyée par e-mail à {legal.denomination}, seule destinataire. Le site et la messagerie sont
+        hébergés par OVH.
+      </p>
+
+      <h2>Durée de conservation</h2>
+      <p><Manque>Durée de conservation</Manque></p>
+
+      <h2>Protection contre les envois abusifs</h2>
+      <p>
+        Pour limiter les envois automatiques, le serveur garde pendant 24 heures une empreinte chiffrée de l’adresse IP de
+        chaque envoi. L’adresse IP elle-même n’est jamais enregistrée.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience ni aucun service tiers.</p>
+
+      <h2>Vos droits</h2>
+      <p>
+        Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, vous opposer à leur
+        traitement ou en demander la limitation, en écrivant à {entreprise.email ?? <Manque>E-mail</Manque>}. Si
+        la réponse ne vous satisfait pas, vous pouvez adresser une réclamation à la CNIL (cnil.fr).
+      </p>
+    </div>
+  </section>
+</BaseLayout>

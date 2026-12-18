@@ -1,0 +1,19 @@
+---
+/** Surtitre en capitales, titre H2 et chapô facultatif, comme sur les maquettes. */
+interface Props {
+  surtitre: string;
+  titre: string;
+  intro?: string;
+  class?: string;
+  id?: string;
+}
+
+const { surtitre, titre, intro, class: classe, id } = Astro.props;
+---
+
+<header class:list={['max-w-3xl', classe]}>
+  <p class="surtitre">{surtitre}</p>
+  <h2 class="titre-2 mt-3" id={id}>{titre}</h2>
+  {intro && <p class="chapo mt-4">{intro}</p>}
+  <slot />
+</header>

@@ -1,0 +1,33 @@
+---
+/**
+ * Photo du site : AVIF avec repli WebP, dans la taille utile à l'écran du visiteur.
+ * « prioritaire » pour la photo visible dès l'arrivée (bandeau) : chargée tout de suite, en priorité.
+ */
+import { Picture } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** Largeur affichée, pour que le navigateur choisisse la bonne taille : « (min-width: 64rem) 50vw, 100vw ». */
+  sizes: string;
+  class?: string;
+  prioritaire?: boolean;
+}
+
+const { src, alt, sizes, class: classe, prioritaire = false } = Astro.props;
+const largeurs = [400, 640, 828, 1080, 1280, 1600].filter((largeur) => largeur <= src.width);
+---
+
+<Picture
+  src={src}
+  alt={alt}
+  formats={['avif']}
+  fallbackFormat="webp"
+  quality={55}
+  widths={largeurs.length > 0 ? largeurs : [src.width]}
+  sizes={sizes}
+  loading={prioritaire ? 'eager' : 'lazy'}
+  decoding={prioritaire ? 'sync' : 'async'}
+  fetchpriority={prioritaire ? 'high' : undefined}
+  class={classe}
+/>

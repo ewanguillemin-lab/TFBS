@@ -1,0 +1,76 @@
+---
+/**
+ * Questions fréquentes d'une page (collection faq), dépliables, avec les données structurées FAQPage.
+ * Une question sans réponse de Nicolas s'affiche dans l'aperçu seulement, avec « [Réponse de Nicolas] ».
+ * Sans aucune question à montrer, le bloc n'apparaît pas.
+ */
+import { getCollection } from 'astro:content';
+import { apercu } from '../lib/apercu';
+import type { CleDePage } from '../lib/pages';
+import JsonLd from './JsonLd.astro';
+import Manque from './Manque.astro';
+
+interface Props {
+  page: CleDePage;
+  surtitre?: string;
+  titre?: string;
+}
+
+const { page, surtitre = 'Questions fréquentes', titre = 'Avant de nous appeler' } = Astro.props;
+const questions = (await getCollection('faq', ({ data }) => data.pages.includes(page) && (data.reponse !== null || apercu)))
+  .map(({ data }) => data)
+  .sort((a, b) => a.ordre - b.ordre);
+const repondues = questions.filter((question) => question.reponse !== null);
+---
+
+{
+  questions.length > 0 && (
+    <div class="faq">
+      <p class="surtitre">{surtitre}</p>
+      <h2 class="titre-2 mt-3">{titre}</h2>
+      <div class="mt-8 border-t border-trait">
+        {questions.map((question) => (
+          <details class="border-b border-trait">
+            <summary class="flex cursor-pointer list-none items-start gap-3 py-4 text-[1.0625rem] font-bold text-vert-foret">
+              <span class="faq-signe mt-1.5" aria-hidden="true" />
+              {question.question}
+            </summary>
+            <div class="pb-5 pl-6 text-[0.9375rem]">
+              {question.reponse ?? <Manque>Réponse de Nicolas</Manque>}
+            </div>
+          </details>
+        ))}
+      </div>
+      {repondues.length > 0 && (
+        <JsonLd
+          donnees={{
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: repondues.map((question) => ({
+              '@type': 'Question',
+              name: question.question,
+              acceptedAnswer: { '@type': 'Answer', text: question.reponse },
+            })),
+          }}
+        />
+      )}
+    </div>
+  )
+}
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-signe {
+    flex-shrink: 0;
+    width: 0;
+    height: 0;
+    border-block: 0.3125rem solid transparent;
+    border-left: 0.5rem solid var(--color-orange-texte);
+    transition: rotate 0.15s ease-out;
+  }
+  details[open] .faq-signe {
+    rotate: 90deg;
+  }
+</style>

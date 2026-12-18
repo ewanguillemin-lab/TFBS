@@ -1,0 +1,54 @@
+---
+/**
+ * Étapes numérotées.
+ *   sombre : bandeau vert forêt, filet orange au-dessus de chaque étape (maquette 2)
+ *   clair  : liste verticale avec numéros en carré orange (maquette 1, « Notre façon de travailler »)
+ */
+import AConfirmer from './AConfirmer.astro';
+
+interface Etape {
+  titre: string;
+  texte: string | null;
+  aConfirmer?: string;
+}
+
+interface Props {
+  etapes: readonly Etape[];
+  variante?: 'sombre' | 'clair';
+}
+
+const { etapes, variante = 'sombre' } = Astro.props;
+---
+
+{
+  variante === 'sombre' ? (
+    <ol class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {etapes.map((etape, index) => (
+        <li class="border-t-[3px] border-orange-chantier pt-5">
+          <p class="surtitre">Étape {index + 1}</p>
+          <h3 class="titre-3 mt-2">{etape.titre}</h3>
+          {etape.texte && <p class="mt-2 text-[0.9375rem]">{etape.texte}</p>}
+          <AConfirmer texte={etape.aConfirmer} />
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <ol class="mt-8 grid gap-5">
+      {etapes.map((etape, index) => (
+        <li class="flex gap-4">
+          <span
+            class="grid size-8 shrink-0 place-items-center bg-orange-chantier font-libelle text-base font-bold text-vert-foret"
+            aria-hidden="true"
+          >
+            {index + 1}
+          </span>
+          <div>
+            <h3 class="text-[1.0625rem] font-bold leading-tight text-vert-foret">{etape.titre}</h3>
+            {etape.texte && <p class="mt-1 text-[0.9375rem]">{etape.texte}</p>}
+            <AConfirmer texte={etape.aConfirmer} />
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}

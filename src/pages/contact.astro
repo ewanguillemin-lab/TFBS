@@ -1,0 +1,79 @@
+---
+/** Contact : téléphone, e-mail, WhatsApp et horaires (point ouvert n°4), localisation, lien vers le devis. */
+import BandeauDevis from '../components/BandeauDevis.astro';
+import BandeauPage from '../components/BandeauPage.astro';
+import Manque from '../components/Manque.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { apercu } from '../lib/apercu';
+import { entreprise, lienTelephone, lienWhatsapp } from '../lib/donnees-entreprise';
+import { lien } from '../lib/lien';
+import { pages } from '../lib/pages';
+
+const page = pages.contact;
+---
+
+<BaseLayout page={page} ariane={[page]}>
+  <BandeauPage
+    page={page}
+    ariane={[page]}
+    surtitre="Contact"
+    intro={`TFBS, travaux forestiers à ${entreprise.commune} (${entreprise.numeroDepartement}). Pour un chantier, le plus simple est la demande de devis : vous y joignez des photos du terrain.`}
+  />
+
+  <section class="section">
+    <div class="conteneur grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="border border-trait bg-white p-7">
+        <h2 class="surtitre">Téléphone</h2>
+        <p class="mt-3 text-2xl font-extrabold text-vert-foret">
+          {
+            entreprise.telephone ? (
+              <a href={lienTelephone(entreprise.telephone)} class="no-underline">
+                {entreprise.telephone}
+              </a>
+            ) : (
+              <Manque>Téléphone</Manque>
+            )
+          }
+        </p>
+        {entreprise.horaires ? <p class="mt-2">{entreprise.horaires}</p> : apercu && <p class="mt-2"><Manque>Horaires</Manque></p>}
+        {
+          entreprise.whatsapp ? (
+            <a href={lienWhatsapp(entreprise.whatsapp)} class="lien-fleche mt-4">
+              Écrire sur WhatsApp →
+            </a>
+          ) : (
+            apercu && (
+              <p class="mt-4">
+                <Manque>WhatsApp ?</Manque>
+              </p>
+            )
+          )
+        }
+      </div>
+      <div class="border border-trait bg-white p-7">
+        <h2 class="surtitre">E-mail</h2>
+        <p class="mt-3 text-xl font-extrabold text-vert-foret">
+          {
+            entreprise.email ? (
+              <a href={`mailto:${entreprise.email}`} class="no-underline">
+                {entreprise.email}
+              </a>
+            ) : (
+              <Manque>E-mail</Manque>
+            )
+          }
+        </p>
+      </div>
+      <div class="border border-trait bg-white p-7">
+        <h2 class="surtitre">Où nous trouver</h2>
+        <p class="mt-3 text-xl font-extrabold text-vert-foret">
+          {entreprise.commune} ({entreprise.codePostal})
+        </p>
+        <p class="mt-2">{entreprise.departement}, {entreprise.region}</p>
+        <a href={lien(pages.zone.chemin)} class="lien-fleche mt-4">Zone d’intervention →</a>
+      </div>
+    </div>
+  </section>
+
+  <BandeauDevis titre="Un chantier à prévoir ?" texte="Décrivez-le en quelques minutes, photos à l’appui." />
+</BaseLayout>

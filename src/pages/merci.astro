@@ -1,0 +1,40 @@
+---
+/** Confirmation après l'envoi du formulaire de devis. Non indexée. */
+import AConfirmer from '../components/AConfirmer.astro';
+import BandeauPage from '../components/BandeauPage.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { lien } from '../lib/lien';
+import { metiers, pages } from '../lib/pages';
+
+const page = pages.merci;
+---
+
+<BaseLayout page={page}>
+  <BandeauPage
+    page={page}
+    ariane={[page]}
+    surtitre="Demande envoyée"
+    intro="Votre demande de devis est arrivée chez TFBS. Nous revenons vers vous pour en parler."
+    boutonDevis={false}
+  />
+  <AConfirmer texte="délai de rappel à annoncer (« Nicolas vous rappelle sous … ») ?" />
+
+  <section class="section">
+    <div class="conteneur">
+      <h2 class="titre-2">En attendant</h2>
+      <ul class="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+        <li><a href={lien(pages.realisations.chemin)} class="lien-fleche text-base">Nos réalisations →</a></li>
+        <li><a href={lien(pages.materiel.chemin)} class="lien-fleche text-base">Notre matériel →</a></li>
+        {
+          metiers.map((metier) => (
+            <li>
+              <a href={lien(metier.chemin)} class="lien-fleche text-base">
+                {metier.titre} →
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

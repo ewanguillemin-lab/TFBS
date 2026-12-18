@@ -1,0 +1,13 @@
+---
+/** Étiquettes (« Pour qui » des pages métier). Fond sable, comme la maquette 2. */
+interface Props {
+  liste: readonly string[];
+  class?: string;
+}
+
+const { liste, class: classe } = Astro.props;
+---
+
+<ul class:list={['flex flex-wrap gap-2', classe]}>
+  {liste.map((etiquette) => <li class="bg-sable px-3.5 py-2 text-[0.9375rem] font-semibold text-vert-foret">{etiquette}</li>)}
+</ul>

@@ -1,0 +1,106 @@
+---
+/** Fiche d'un chantier : récit, en bref (commune, date, durée, matériel), photos. */
+import { getCollection, getEntries, render, type CollectionEntry } from 'astro:content';
+import AConfirmer from '../../components/AConfirmer.astro';
+import BandeauDevis from '../../components/BandeauDevis.astro';
+import BandeauPage from '../../components/BandeauPage.astro';
+import Galerie from '../../components/Galerie.astro';
+import Manque from '../../components/Manque.astro';
+import TitreSection from '../../components/TitreSection.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { apercu } from '../../lib/apercu';
+import { lien } from '../../lib/lien';
+import { pages, type Page } from '../../lib/pages';
+
+export async function getStaticPaths() {
+  const visibles = await getCollection(
+    'realisations',
+    ({ data }) => data.accordClient || import.meta.env.PUBLIC_APERCU === 'true',
+  );
+  return visibles.map((chantier) => ({ params: { chantier: chantier.id }, props: { chantier } }));
+}
+
+const { chantier } = Astro.props as { chantier: CollectionEntry<'realisations'> };
+const { data } = chantier;
+const { Content } = await render(chantier);
+const machines = await getEntries(data.materiel);
+
+const page: Page = {
+  chemin: `${pages.realisations.chemin}${chantier.id}/`,
+  titre: data.titre,
+  title: `${data.titre} | TFBS`,
+  description: data.resume,
+  h1: data.titre,
+};
+const enBref = [
+  { libelle: 'Commune', valeur: data.commune },
+  { libelle: 'Date', valeur: data.date },
+  { libelle: 'Durée', valeur: data.duree },
+].filter((ligne) => ligne.valeur !== null || apercu);
+---
+
+<BaseLayout page={page} ariane={[pages.realisations, page]}>
+  <AConfirmer texte={data.aConfirmer} />
+  <BandeauPage
+    page={page}
+    ariane={[pages.realisations, page]}
+    surtitre="Réalisation"
+    intro={data.resume}
+    photo={data.couverture}
+  />
+
+  <section class="section">
+    <div class="conteneur grid gap-12 lg:grid-cols-[2fr_1fr] lg:gap-16">
+      <div class="recit chapo max-w-2xl">
+        <Content />
+      </div>
+      <aside class="self-start border border-trait bg-white p-6">
+        <h2 class="surtitre">En bref</h2>
+        <dl class="mt-4 grid gap-3 text-[0.9375rem]">
+          <div>
+            <dt class="text-texte/80">Prestations</dt>
+            <dd class="font-semibold">
+              {
+                data.metiers.map((cle, index) => (
+                  <>
+                    {index > 0 && ', '}
+                    <a href={lien(pages[cle].chemin)} class="lien-texte">
+                      {pages[cle].titre}
+                    </a>
+                  </>
+                ))
+              }
+            </dd>
+          </div>
+          {
+            enBref.map((ligne) => (
+              <div>
+                <dt class="text-texte/80">{ligne.libelle}</dt>
+                <dd class="font-semibold text-vert-foret">{ligne.valeur ?? <Manque>{ligne.libelle}</Manque>}</dd>
+              </div>
+            ))
+          }
+          <div>
+            <dt class="text-texte/80">Matériel</dt>
+            <dd class="font-semibold text-vert-foret">{machines.map((machine) => machine.data.nom).join(', ')}</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section bg-sable">
+    <div class="conteneur">
+      <TitreSection surtitre="En images" titre="Le chantier pas à pas" />
+      <Galerie photos={data.photos} />
+    </div>
+  </section>
+
+  <BandeauDevis titre="Un chantier comparable ? Parlons-en." />
+</BaseLayout>
+
+<style>
+  .recit :global(p + p) {
+    margin-top: 1.25rem;
+  }
+</style>

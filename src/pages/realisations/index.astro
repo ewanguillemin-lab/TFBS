@@ -1,0 +1,93 @@
+---
+/**
+ * Réalisations : une fiche par chantier (collection realisations).
+ * Un chantier sans l'accord du client n'apparaît que dans l'aperçu.
+ */
+import { getCollection } from 'astro:content';
+import BandeauDevis from '../../components/BandeauDevis.astro';
+import BandeauPage from '../../components/BandeauPage.astro';
+import Manque from '../../components/Manque.astro';
+import Photo from '../../components/Photo.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { apercu } from '../../lib/apercu';
+import { lien } from '../../lib/lien';
+import { metiers, pages } from '../../lib/pages';
+
+const page = pages.realisations;
+const chantiers = await getCollection('realisations', ({ data }) => data.accordClient || apercu);
+---
+
+<BaseLayout page={page} ariane={[page]}>
+  <BandeauPage
+    page={page}
+    ariane={[page]}
+    surtitre="Réalisations"
+    intro="Des chantiers de TFBS en images : ce qu’il y avait à faire, comment, avec quelles machines."
+  />
+
+  <section class="section">
+    <div class="conteneur">
+      {
+        chantiers.length > 0 ? (
+          <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {chantiers.map((chantier) => (
+              <li class="relative">
+                <Photo
+                  src={chantier.data.couverture.src}
+                  alt={chantier.data.couverture.alt}
+                  sizes="(min-width: 75rem) 24rem, (min-width: 40rem) 50vw, 100vw"
+                  class="aspect-[4/5] w-full object-cover"
+                />
+                <h2 class="titre-3 mt-4">
+                  <a href={lien(`${page.chemin}${chantier.id}/`)} class="lien-chantier">
+                    {chantier.data.titre}
+                  </a>
+                </h2>
+                <p class="mt-1 font-libelle text-[0.9375rem] font-semibold tracking-wide">
+                  {chantier.data.metiers.map((cle) => pages[cle].titre).join(', ')} ·{' '}
+                  {chantier.data.commune ?? <Manque>Commune</Manque>}
+                </p>
+                {!chantier.data.accordClient && (
+                  <p class="mt-2 text-sm" data-manque="Accord du client">
+                    [Visible dans l’aperçu seulement : accord du client à obtenir.]
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="max-w-2xl">
+            <p class="chapo">Les premières fiches de chantier arrivent bientôt.</p>
+            <ul class="mt-6 grid gap-2">
+              {metiers.map((metier) => (
+                <li>
+                  <a href={lien(metier.chemin)} class="lien-fleche">
+                    {metier.titre} →
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <BandeauDevis />
+</BaseLayout>
+
+<style>
+  .lien-chantier {
+    color: inherit;
+    text-decoration: none;
+  }
+  .lien-chantier::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .lien-chantier:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+</style>

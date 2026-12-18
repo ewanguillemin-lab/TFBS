@@ -1,0 +1,28 @@
+---
+/** Photos de chantier avec légende, en grille. */
+import Photo from './Photo.astro';
+
+interface Props {
+  photos: readonly { src: ImageMetadata; alt: string; legende?: string }[];
+}
+
+const { photos } = Astro.props;
+---
+
+<ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {
+    photos.map((photo) => (
+      <li>
+        <figure>
+          <Photo
+            src={photo.src}
+            alt={photo.alt}
+            sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 50vw, 100vw"
+            class="aspect-[4/5] w-full object-cover"
+          />
+          {photo.legende && <figcaption class="mt-3 text-[0.9375rem]">{photo.legende}</figcaption>}
+        </figure>
+      </li>
+    ))
+  }
+</ul>

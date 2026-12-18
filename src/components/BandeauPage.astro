@@ -1,0 +1,77 @@
+---
+/**
+ * Haut des pages intérieures (maquette 2) : fond vert forêt, fil d'Ariane, surtitre, H1, intro, boutons,
+ * photo à droite. Sans photo : la place réservée apparaît dans l'aperçu, et le texte prend toute la largeur sur tfbs.fr.
+ */
+import { apercu } from '../lib/apercu';
+import { lien } from '../lib/lien';
+import { pages, type Page } from '../lib/pages';
+import Bouton from './Bouton.astro';
+import EmplacementPhoto from './EmplacementPhoto.astro';
+import FilAriane from './FilAriane.astro';
+import Photo from './Photo.astro';
+
+interface Props {
+  page: Page;
+  ariane: readonly Page[];
+  surtitre: string;
+  intro?: string;
+  photo?: { src: ImageMetadata; alt: string } | null;
+  photoManquante?: string;
+  boutonSecondaire?: { texte: string; href: string };
+  /** false : pas de bouton devis (page devis elle-même, merci…). */
+  boutonDevis?: boolean;
+}
+
+const { page, ariane, surtitre, intro, photo, photoManquante, boutonSecondaire, boutonDevis = true } = Astro.props;
+const colonne = Boolean(photo || (photoManquante && apercu));
+---
+
+<section class="fond-fonce pb-16 pt-8 lg:pb-20 lg:pt-10">
+  <div class:list={['conteneur grid items-center gap-10', colonne && 'lg:grid-cols-2 lg:gap-16']}>
+    <div>
+      <FilAriane chemin={ariane} />
+      <p class="surtitre mt-8">{surtitre}</p>
+      <h1 class="titre-page mt-3">{page.h1}</h1>
+      {intro && <p class="chapo mt-6 max-w-2xl">{intro}</p>}
+      <slot />
+      {
+        (boutonDevis || boutonSecondaire) && (
+          <div class="mt-8 flex flex-wrap gap-3">
+            {boutonDevis && (
+              <Bouton href={lien(pages.devis.chemin)} large>
+                Demander un devis
+              </Bouton>
+            )}
+            {boutonSecondaire && (
+              <Bouton href={boutonSecondaire.href} variante="contour" large>
+                {boutonSecondaire.texte}
+              </Bouton>
+            )}
+          </div>
+        )
+      }
+    </div>
+    {
+      photo ? (
+        <Photo
+          src={photo.src}
+          alt={photo.alt}
+          sizes="(min-width: 75rem) 34rem, (min-width: 64rem) 45vw, 100vw"
+          class="aspect-[4/3] w-full object-cover"
+          prioritaire
+        />
+      ) : (
+        photoManquante && <EmplacementPhoto libelle={photoManquante} />
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .titre-page {
+    font-size: clamp(2.375rem, 1.6rem + 3.2vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+</style>

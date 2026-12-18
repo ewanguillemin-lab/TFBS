@@ -1,0 +1,94 @@
+---
+/**
+ * Gabarit des pages « Vous êtes » (collectivités, entreprises, agriculteurs et forestiers, particuliers) :
+ * bandeau, ce que TFBS fait pour ce public (liens vers les métiers), questions, bande devis.
+ * Le contenu vient de src/content/profils/.
+ */
+import { getCollection } from 'astro:content';
+import AConfirmer from '../components/AConfirmer.astro';
+import BandeauDevis from '../components/BandeauDevis.astro';
+import BandeauPage from '../components/BandeauPage.astro';
+import Faq from '../components/Faq.astro';
+import Manque from '../components/Manque.astro';
+import TitreSection from '../components/TitreSection.astro';
+import { apercu } from '../lib/apercu';
+import { lien } from '../lib/lien';
+import { pages, type CleDePage } from '../lib/pages';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  cle: CleDePage;
+}
+
+const { cle } = Astro.props;
+const entree = (await getCollection('profils', ({ data }) => data.page === cle))[0];
+if (!entree) throw new Error(`Aucun contenu dans src/content/profils/ pour la page « ${cle} »`);
+const profil = entree.data;
+const page = pages[cle];
+---
+
+<BaseLayout page={page} ariane={[page]}>
+  <AConfirmer texte={profil.aConfirmer} />
+
+  <BandeauPage page={page} ariane={[page]} surtitre={profil.surtitre} intro={profil.intro} photo={profil.photo} />
+
+  <section class="section">
+    <div class="conteneur">
+      <TitreSection surtitre="Nos interventions" titre="Ce que TFBS fait pour vous" />
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2">
+        {
+          profil.interventions.map((intervention) => (
+            <li class="relative flex flex-col border border-trait bg-white p-6 hover:border-vert-foret">
+              <h3 class="titre-3">
+                <a href={lien(pages[intervention.page].chemin)} class="intervention-lien">
+                  {pages[intervention.page].titre}
+                </a>
+              </h3>
+              <p class="mt-3 text-[0.9375rem]">{intervention.texte}</p>
+              <p class="lien-fleche mt-auto pt-5" aria-hidden="true">
+                Voir la prestation →
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {
+    apercu && profil.aFournir.length > 0 && (
+      <section class="section bg-sable">
+        <div class="conteneur">
+          <TitreSection surtitre="Références" titre="Ils nous font confiance" />
+          <ul class="mt-8 grid gap-3">
+            {profil.aFournir.map((element) => (
+              <li>
+                <Manque class="whitespace-normal">{element}</Manque>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="conteneur max-w-4xl">
+      <Faq page={cle} />
+    </div>
+  </section>
+
+  <BandeauDevis titre={profil.bandeau} />
+</BaseLayout>
+
+<style>
+  .intervention-lien {
+    color: inherit;
+    text-decoration: none;
+  }
+  .intervention-lien::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+</style>

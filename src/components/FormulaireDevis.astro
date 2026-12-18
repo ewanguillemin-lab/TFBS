@@ -1,0 +1,357 @@
+---
+/**
+ * Formulaire de devis chantier (maquette 3), envoyé à public/devis.php (traitement dans serveur/devis.php).
+ *   Sans JavaScript : le serveur redirige vers /merci/, ou revient ici avec l'ancre #demande-refusee.
+ *   Avec JavaScript : la page ne se recharge pas, les photos sont allégées avant l'envoi, puis passage à /merci/.
+ *   Dans l'aperçu GitHub Pages (pas de PHP) : champs consultables, aucune adresse d'envoi, bouton désactivé.
+ * Les listes doivent rester identiques à PROFILS, PRESTATIONS et DELAIS de serveur/devis.php.
+ */
+import { apercu } from '../lib/apercu';
+import { entreprise } from '../lib/donnees-entreprise';
+import { lien } from '../lib/lien';
+import { pages } from '../lib/pages';
+import Manque from './Manque.astro';
+
+const profils = ['Collectivité', 'Entreprise ou BTP', 'Agriculteur ou forestier', 'Particulier'];
+const prestations = ['Broyage forestier', 'Abattage et débardage', 'Abattage par démontage', 'Élagage', 'Bois de chauffage', 'Autre'];
+const delais = ['Urgent', 'Dans le mois', 'Dans les 3 mois', 'Pas de date précise'];
+---
+
+<div class="formulaire" data-merci={lien(pages.merci.chemin)}>
+  <div id="demande-refusee" class="retour" role="alert" tabindex="-1">
+    <p class="font-semibold" data-message>
+      La demande n’a pas pu être envoyée. Vérifiez les champs et la taille des photos, ou appelez-nous au {
+        entreprise.telephone ?? <Manque>Téléphone</Manque>
+      }.
+    </p>
+  </div>
+
+  {
+    apercu && (
+      <p class="avis-apercu">
+        Formulaire actif sur tfbs.fr. En attendant, appelez-nous au {entreprise.telephone ?? <Manque>Téléphone</Manque>}.
+      </p>
+    )
+  }
+
+  <form action={apercu ? undefined : lien('devis.php')} method="post" enctype="multipart/form-data" class="grid gap-8">
+    <p class="text-[0.9375rem]">Les champs marqués « facultatif » peuvent rester vides.</p>
+
+    <fieldset>
+      <legend>Vous êtes</legend>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {
+          profils.map((profil) => (
+            <label class="choix">
+              <input type="radio" name="profil" value={profil} required /> {profil}
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Prestation souhaitée <span class="facultatif">(une ou plusieurs)</span></legend>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {
+          prestations.map((prestation) => (
+            <label class="choix">
+              <input type="checkbox" name="prestations[]" value={prestation} /> {prestation}
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <fieldset class="grid gap-6 sm:grid-cols-2">
+      <legend class="sm:col-span-2">Le chantier</legend>
+      <div>
+        <label for="commune">Commune du chantier</label>
+        <input id="commune" name="commune" type="text" autocomplete="address-level2" maxlength="100" required />
+      </div>
+      <div>
+        <label for="surface">Surface ou quantité <span class="facultatif">(facultatif)</span></label>
+        <input id="surface" name="surface" type="text" maxlength="100" aria-describedby="aide-surface" />
+        <p id="aide-surface" class="aide">Par exemple : une surface en m² ou en hectares, un nombre d’arbres.</p>
+      </div>
+      <div>
+        <label for="delai">Délai souhaité <span class="facultatif">(facultatif)</span></label>
+        <select id="delai" name="delai">
+          <option value="">Choisissez dans la liste</option>
+          {delais.map((delai) => <option>{delai}</option>)}
+        </select>
+      </div>
+      <div class="sm:col-span-2">
+        <label for="description">Description du chantier <span class="facultatif">(facultatif)</span></label>
+        <textarea id="description" name="description" rows="5" maxlength="5000" aria-describedby="aide-description"
+        ></textarea>
+        <p id="aide-description" class="aide">Accès au terrain, type de végétation, arbres près d’une maison ou d’une ligne…</p>
+      </div>
+      <div class="sm:col-span-2">
+        <label for="photos">Photos du terrain <span class="facultatif">(facultatif)</span></label>
+        <input id="photos" name="photos[]" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="aide-photos" />
+        <p id="aide-photos" class="aide">Six photos maximum. Elles aident à préparer le devis.</p>
+      </div>
+    </fieldset>
+
+    <fieldset class="grid gap-6 sm:grid-cols-2">
+      <legend class="sm:col-span-2">Vos coordonnées</legend>
+      <div class="sm:col-span-2">
+        <label for="nom">Nom et société</label>
+        <input id="nom" name="nom" type="text" autocomplete="name" maxlength="150" required />
+      </div>
+      <div>
+        <label for="telephone">Téléphone</label>
+        <input
+          id="telephone"
+          name="telephone"
+          type="tel"
+          autocomplete="tel"
+          maxlength="30"
+          pattern="[+]?([^0-9]*[0-9]){8,15}[^0-9]*"
+          title="Un numéro de téléphone complet"
+          required
+        />
+      </div>
+      <div>
+        <label for="email">E-mail <span class="facultatif">(facultatif)</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="200" />
+      </div>
+    </fieldset>
+
+    {/* Champ piège pour les robots, caché aux visiteurs et aux lecteurs d'écran. */}
+    <div class="piege" aria-hidden="true">
+      <label for="site_web">Ne pas remplir</label>
+      <input id="site_web" name="site_web" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <p class="text-[0.9375rem]">
+      Vos informations servent uniquement à répondre à votre demande. Le détail est dans la
+      <a href={lien(pages.confidentialite.chemin)} class="lien-texte">politique de confidentialité</a>.
+    </p>
+
+    <div>
+      <button type="submit" class="envoi" disabled={apercu}>Envoyer ma demande</button>
+    </div>
+  </form>
+</div>
+
+<style>
+  .retour {
+    display: none;
+    margin-bottom: 2rem;
+    padding: 1.25rem 1.5rem;
+    border-left: 4px solid #b42318;
+    background: #fdf0ee;
+    color: var(--color-vert-foret);
+  }
+  .retour:focus {
+    outline: none;
+  }
+  .retour:target,
+  .retour[data-visible] {
+    display: block;
+  }
+  .avis-apercu {
+    margin-bottom: 2rem;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--color-orange-chantier);
+    background: var(--color-sable);
+    font-weight: 600;
+    color: var(--color-vert-foret);
+  }
+  fieldset {
+    min-width: 0;
+  }
+  legend {
+    margin-bottom: 1rem;
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: var(--color-vert-foret);
+  }
+  label:not(.choix) {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    color: var(--color-vert-foret);
+  }
+  .facultatif {
+    font-weight: 400;
+    font-size: 0.9375rem;
+    color: var(--color-texte);
+  }
+  .aide {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+  }
+  input:not([type='radio'], [type='checkbox']),
+  select,
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid #8a8574;
+    /* 16 px au moins : en dessous, l'iPhone zoome sur le champ. */
+    font-size: 1rem;
+    color: var(--color-vert-foret);
+    background: #fff;
+  }
+  input[type='file'] {
+    padding-block: 0.5rem;
+  }
+  input[type='file']::file-selector-button {
+    margin-right: 1rem;
+    padding: 0.375rem 0.875rem;
+    border: 2px solid var(--color-vert-foret);
+    font-weight: 700;
+    color: var(--color-vert-foret);
+    background: #fff;
+    cursor: pointer;
+  }
+  /* Après une tentative d'envoi, les champs à corriger sont entourés. */
+  :is(input, select, textarea):user-invalid {
+    border-color: #b42318;
+    box-shadow: 0 0 0 1px #b42318;
+  }
+  input[type='radio'],
+  input[type='checkbox'] {
+    flex-shrink: 0;
+    width: 1.375rem;
+    height: 1.375rem;
+    accent-color: var(--color-vert-foret);
+  }
+  .choix {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--color-trait);
+    font-weight: 600;
+    color: var(--color-vert-foret);
+    background: #fff;
+    cursor: pointer;
+  }
+  .choix:has(:checked) {
+    border-color: var(--color-vert-foret);
+    box-shadow: inset 4px 0 0 var(--color-orange-chantier);
+    background: var(--color-sable);
+  }
+  .choix:has(:focus-visible) {
+    outline: 3px solid var(--color-orange-chantier);
+    outline-offset: 2px;
+  }
+  .piege {
+    position: absolute;
+    left: -100vw;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .envoi {
+    min-height: 3.25rem;
+    padding-inline: 2rem;
+    font-weight: 800;
+    font-size: 1.0625rem;
+    color: var(--color-vert-foret);
+    background: var(--color-orange-chantier);
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+  .envoi:hover {
+    background: #e48a45;
+  }
+  .envoi:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  form:not([action]) .envoi {
+    cursor: not-allowed;
+  }
+  @media (width < 40rem) {
+    .envoi {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const PHOTOS_MAX = 6;
+  const COTE_MAX = 2000;
+
+  const bloc = document.querySelector<HTMLElement>('.formulaire');
+  const formulaire = bloc?.querySelector<HTMLFormElement>('form');
+
+  // Dans l'aperçu, le formulaire n'a pas d'adresse d'envoi : rien à brancher.
+  if (bloc && formulaire?.getAttribute('action')) {
+    const bouton = formulaire.querySelector<HTMLButtonElement>('.envoi')!;
+    const champPhotos = formulaire.querySelector<HTMLInputElement>('#photos')!;
+    const cases = [...formulaire.querySelectorAll<HTMLInputElement>('input[name="prestations[]"]')];
+    const refusee = document.querySelector<HTMLElement>('#demande-refusee')!;
+
+    // Au moins une prestation cochée : le HTML ne sait pas l'exiger seul.
+    const verifierCases = () =>
+      cases[0]!.setCustomValidity(cases.some((caseACocher) => caseACocher.checked) ? '' : 'Choisissez au moins une prestation.');
+    cases.forEach((caseACocher) => caseACocher.addEventListener('change', verifierCases));
+    verifierCases();
+
+    champPhotos.addEventListener('change', () => {
+      const trop = champPhotos.files!.length > PHOTOS_MAX;
+      champPhotos.setCustomValidity(trop ? 'Six photos maximum.' : '');
+      if (trop) champPhotos.reportValidity();
+    });
+
+    /** Réduit une photo de téléphone (souvent 5 à 10 Mo) et retire au passage sa position GPS. */
+    const alleger = async (photo: File): Promise<Blob> => {
+      try {
+        const image = await createImageBitmap(photo);
+        const echelle = Math.min(1, COTE_MAX / Math.max(image.width, image.height));
+        const toile = document.createElement('canvas');
+        toile.width = Math.round(image.width * echelle);
+        toile.height = Math.round(image.height * echelle);
+        toile.getContext('2d')!.drawImage(image, 0, 0, toile.width, toile.height);
+        return await new Promise((ok) => toile.toBlob((blob) => ok(blob ?? photo), 'image/jpeg', 0.85));
+      } catch {
+        return photo; // format non lu par le navigateur : le serveur décidera
+      }
+    };
+
+    const afficherRefus = (message?: string) => {
+      if (message) refusee.querySelector('[data-message]')!.textContent = message;
+      refusee.dataset.visible = '';
+      refusee.focus({ preventScroll: true });
+      refusee.scrollIntoView({ block: 'center' });
+    };
+
+    formulaire.addEventListener('submit', async (evenement) => {
+      evenement.preventDefault();
+      delete refusee.dataset.visible;
+      const libelle = bouton.textContent;
+      bouton.disabled = true;
+      bouton.textContent = 'Envoi en cours…';
+
+      try {
+        const donnees = new FormData(formulaire);
+        const photos = [...champPhotos.files!];
+        donnees.delete('photos[]');
+        for (const photo of photos) donnees.append('photos[]', await alleger(photo), 'photo.jpg');
+
+        const reponse = await fetch(formulaire.action, {
+          method: 'POST',
+          body: donnees,
+          headers: { Accept: 'application/json' },
+        });
+        const { ok, message } = await reponse.json();
+        if (ok) {
+          window.location.assign(bloc.dataset.merci!);
+          return;
+        }
+        afficherRefus(message);
+      } catch {
+        afficherRefus();
+      }
+      bouton.disabled = false;
+      bouton.textContent = libelle;
+    });
+  }
+</script>

@@ -1,0 +1,29 @@
+---
+/** Bande orange de fin de page : « Un chantier à prévoir ? » (maquettes 1 et 2). */
+import { lien } from '../lib/lien';
+import { pages } from '../lib/pages';
+import Bouton from './Bouton.astro';
+
+interface Props {
+  titre?: string;
+  texte?: string;
+}
+
+const { titre = 'Un chantier à prévoir ?', texte } = Astro.props;
+---
+
+<section class="bandeau-devis section" aria-labelledby="bandeau-devis-titre">
+  <div class="conteneur flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+    <div class="max-w-3xl">
+      <h2 id="bandeau-devis-titre" class="titre-2">{titre}</h2>
+      {texte && <p class="chapo mt-4 text-vert-foret">{texte}</p>}
+    </div>
+    <Bouton href={lien(pages.devis.chemin)} variante="foret" large class="shrink-0">Demander un devis</Bouton>
+  </div>
+</section>
+
+<style>
+  .bandeau-devis {
+    background-color: var(--color-orange-chantier);
+  }
+</style>

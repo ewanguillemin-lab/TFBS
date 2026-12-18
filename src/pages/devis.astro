@@ -1,0 +1,58 @@
+---
+/** Demande de devis chantier (maquette 3) : formulaire à gauche, déroulé et téléphone à droite. */
+import AConfirmer from '../components/AConfirmer.astro';
+import BandeauPage from '../components/BandeauPage.astro';
+import Etapes from '../components/Etapes.astro';
+import FormulaireDevis from '../components/FormulaireDevis.astro';
+import Icone from '../components/Icone.astro';
+import Manque from '../components/Manque.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { entreprise, lienTelephone } from '../lib/donnees-entreprise';
+import { pages } from '../lib/pages';
+
+const page = pages.devis;
+const suite = [
+  { titre: 'Nous lisons votre demande', texte: 'Les photos et la description aident à préparer le chantier.' },
+  { titre: 'Nous vous recontactons', texte: 'Pour préciser l’accès, la surface ou la date.' },
+  { titre: 'Vous recevez le devis', texte: 'Avec le prix et le délai d’intervention.' },
+];
+---
+
+<BaseLayout page={page} ariane={[page]}>
+  <BandeauPage
+    page={page}
+    ariane={[page]}
+    surtitre="Demande de devis"
+    intro="Décrivez votre chantier en quelques minutes, photos à l’appui : broyage, abattage, débardage, démontage ou élagage."
+    boutonDevis={false}
+  />
+
+  <section class="section">
+    <div class="conteneur grid gap-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-16">
+      <FormulaireDevis />
+      <aside class="grid content-start gap-8">
+        <div class="border border-trait bg-white p-7">
+          <h2 class="surtitre">Et ensuite ?</h2>
+          <Etapes etapes={suite} variante="clair" />
+          <AConfirmer texte="délai de réponse aux demandes ; visite sur place avant le devis ; devis gratuit ?" />
+        </div>
+        <div class="fond-fonce p-7">
+          <h2 class="surtitre">Plutôt par téléphone ?</h2>
+          <p class="mt-4 text-2xl font-extrabold text-sciure">
+            {
+              entreprise.telephone ? (
+                <a href={lienTelephone(entreprise.telephone)} class="inline-flex items-center gap-3 no-underline">
+                  <Icone nom="telephone" class="size-6 text-orange-chantier" />
+                  {entreprise.telephone}
+                </a>
+              ) : (
+                <Manque>Téléphone</Manque>
+              )
+            }
+          </p>
+          {entreprise.horaires && <p class="mt-2">{entreprise.horaires}</p>}
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

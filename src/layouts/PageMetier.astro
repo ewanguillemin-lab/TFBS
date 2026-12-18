@@ -1,0 +1,148 @@
+---
+/**
+ * Gabarit des pages métier (maquette 2, brief-site.md) : bandeau, ce qu'on fait, étapes, matériel, photos,
+ * pour qui et questions fréquentes, prix, autres prestations, bande devis. Le contenu vient de src/content/metiers/.
+ *
+ *   <PageMetier cle="broyage" />
+ */
+import { getCollection, getEntries } from 'astro:content';
+import AConfirmer from '../components/AConfirmer.astro';
+import BandeauDevis from '../components/BandeauDevis.astro';
+import BandeauPage from '../components/BandeauPage.astro';
+import Cartes from '../components/Cartes.astro';
+import Etapes from '../components/Etapes.astro';
+import Etiquettes from '../components/Etiquettes.astro';
+import Faq from '../components/Faq.astro';
+import FicheMachine from '../components/FicheMachine.astro';
+import Galerie from '../components/Galerie.astro';
+import JsonLd from '../components/JsonLd.astro';
+import TitreSection from '../components/TitreSection.astro';
+import { service } from '../lib/donnees-structurees';
+import { lien } from '../lib/lien';
+import { metiers as metiersPrincipaux, pages, type CleDePage } from '../lib/pages';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  cle: CleDePage;
+}
+
+const { cle } = Astro.props;
+const entree = (await getCollection('metiers', ({ data }) => data.page === cle))[0];
+if (!entree) throw new Error(`Aucun contenu dans src/content/metiers/ pour la page « ${cle} »`);
+const metier = entree.data;
+const page = pages[cle];
+const machines = (await getEntries(metier.materiel)).sort((a, b) => a.data.ordre - b.data.ordre);
+const autres = metiersPrincipaux.filter((autre) => autre !== page);
+---
+
+<BaseLayout page={page} ariane={[page]}>
+  <JsonLd slot="head" donnees={service(page)} />
+  <AConfirmer texte={metier.aConfirmer} />
+
+  <BandeauPage
+    page={page}
+    ariane={[page]}
+    surtitre={metier.surtitre}
+    intro={metier.intro}
+    photo={metier.photo}
+    photoManquante={metier.photoManquante}
+    boutonSecondaire={metier.boutonSecondaire &&
+      { texte: metier.boutonSecondaire.texte, href: lien(pages[metier.boutonSecondaire.page].chemin) }}
+  />
+
+  {
+    metier.blocs && (
+      <section class="section">
+        <div class="conteneur">
+          <TitreSection surtitre={metier.blocs.surtitre} titre={metier.blocs.titre} intro={metier.blocs.intro} />
+          <Cartes cartes={metier.blocs.cartes} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    metier.etapes && (
+      <section class="fond-fonce section">
+        <div class="conteneur">
+          <TitreSection surtitre={metier.etapes.surtitre} titre={metier.etapes.titre} />
+          <Etapes etapes={metier.etapes.cartes} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    machines.length > 0 && (
+      <section class="section bg-sable">
+        <div class="conteneur">
+          <TitreSection surtitre="Le matériel" titre={machines.length > 1 ? 'Les machines du chantier' : machines[0]!.data.nom} />
+          <div class="mt-10 grid gap-6 md:grid-cols-2">
+            {machines.map((machine) => (
+              <FicheMachine machine={machine} />
+            ))}
+          </div>
+          <a href={lien(pages.materiel.chemin)} class="lien-fleche mt-8">
+            Tout le matériel →
+          </a>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    metier.galerie.length > 0 && (
+      <section class="section">
+        <div class="conteneur">
+          <TitreSection surtitre="En images" titre="Sur le chantier" />
+          <Galerie photos={metier.galerie} />
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="conteneur grid gap-14 lg:grid-cols-2 lg:gap-16">
+      {
+        metier.pourQui && (
+          <div>
+            <p class="surtitre">Pour qui</p>
+            <h2 class="titre-2 mt-3">{metier.pourQui.titre}</h2>
+            <Etiquettes liste={metier.pourQui.tags} class="mt-8" />
+          </div>
+        )
+      }
+      <Faq page={cle} />
+    </div>
+  </section>
+
+  {
+    metier.prix && (
+      <section class="section bg-sable">
+        <div class="conteneur">
+          <TitreSection surtitre="Prix" titre={metier.prix.titre} intro={metier.prix.texte} />
+          <AConfirmer texte={metier.prix.aConfirmer} />
+        </div>
+      </section>
+    )
+  }
+
+  <section class="border-t border-trait py-12">
+    <div class="conteneur">
+      <h2 class="surtitre">Nos autres prestations</h2>
+      <ul class="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+        {
+          autres.map((autre) => (
+            <li>
+              <a href={lien(autre.chemin)} class="lien-fleche text-base">
+                {autre.titre} →
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <BandeauDevis titre={metier.bandeau} />
+</BaseLayout>

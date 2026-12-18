@@ -16,6 +16,7 @@
     "preview": "astro preview",
     "preview:apercu": "node scripts/avec-apercu.mjs preview",
     "check": "astro check",
+    "photos": "node scripts/preparer-photos.mjs",
     "astro": "astro"
   },
   "dependencies": {

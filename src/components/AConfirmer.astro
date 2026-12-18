@@ -1,0 +1,16 @@
+---
+/**
+ * Point à faire valider par Nicolas, laissé en commentaire HTML dans la page (invisible à l'écran),
+ * comme le demande CLAUDE.md : « texte neutre + commentaire <!-- À CONFIRMER : ... --> ».
+ */
+interface Props {
+  texte?: string | readonly string[];
+}
+
+const { texte } = Astro.props;
+const points = (Array.isArray(texte) ? texte : texte ? [texte] : []) as string[];
+// « -- » est interdit dans un commentaire HTML.
+const commentaires = points.map((point) => `<!-- À CONFIRMER : ${point.replace(/--/g, '-')} -->`).join('');
+---
+
+<Fragment set:html={commentaires} />

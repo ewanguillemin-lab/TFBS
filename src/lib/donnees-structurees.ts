@@ -75,3 +75,17 @@ function sansVide(objet: Objet): Objet {
     Object.entries(objet).filter(([, valeur]) => valeur !== undefined && !(Array.isArray(valeur) && valeur.length === 0)),
   );
 }
+
+/** Fiche Service d'une page métier : le métier, proposé par TFBS dans sa zone. */
+export function service(page: Page): Objet {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: page.titre,
+    serviceType: page.titre,
+    description: page.description,
+    url: urlAbsolue(page.chemin),
+    provider: { '@id': ID_ENTREPRISE },
+    areaServed: entreprise.zone.departements.map((nom) => ({ '@type': 'AdministrativeArea', name: nom })),
+  };
+}
