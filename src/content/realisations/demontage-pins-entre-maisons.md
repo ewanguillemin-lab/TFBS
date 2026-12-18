@@ -37,9 +37,10 @@ photos:
 accordClient: false
 aConfirmer:
   - "toutes ces photos sont-elles du même chantier ? commune, date, durée, nombre d’arbres"
+  - "récit du chantier à relire par Nicolas (écrit d’après les photos seulement)"
   - "accord du client pour publier (maisons reconnaissables) : sans accord, ce chantier reste hors de tfbs.fr"
 ---
 
-Plusieurs grands pins poussaient entre deux maisons, sous des lignes électriques : impossible de les abattre d’un bloc.
+De grands pins poussaient entre deux maisons : impossible de les abattre d’un bloc.
 
-Le grimpeur a démonté chaque arbre du haut vers le bas. Les grosses pièces ont été levées à la grue et déposées dans la cour, puis les grumes ont été chargées au porteur forestier.
+Le grimpeur a démonté les arbres en partant du haut. Les pièces ont été levées à la grue, puis les grumes ont été chargées au porteur forestier.

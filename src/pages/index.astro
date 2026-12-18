@@ -45,7 +45,13 @@ const methode = [
 <BaseLayout page={page}>
   <!-- Bandeau : photo du porteur forestier, comme la maquette. Vidéo du broyeur quand elle existera. -->
   <section class="bandeau fond-fonce" data-parallaxe="fond">
-    <Photo src={photoBandeau} alt="" sizes="100vw" class="bandeau-photo" prioritaire />
+    <Photo
+      src={photoBandeau}
+      alt="Porteur forestier à grue chargeant des grumes sur un chantier"
+      sizes="100vw"
+      class="bandeau-photo"
+      prioritaire
+    />
     <div class="bandeau-voile" aria-hidden="true"></div>
     <div class="conteneur relative pb-10 pt-16 sm:pt-24 lg:pb-12 lg:pt-28">
       <h1>

@@ -60,16 +60,17 @@ const enBref = [
           <div>
             <dt class="text-texte/80">Prestations</dt>
             <dd class="font-semibold">
-              {
-                data.metiers.map((cle, index) => (
-                  <>
-                    {index > 0 && ', '}
-                    <a href={lien(pages[cle].chemin)} class="lien-texte">
-                      {pages[cle].titre}
-                    </a>
-                  </>
-                ))
-              }
+              <ul class="grid gap-1">
+                {
+                  data.metiers.map((cle) => (
+                    <li>
+                      <a href={lien(pages[cle].chemin)} class="lien-texte">
+                        {pages[cle].titre}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
             </dd>
           </div>
           {

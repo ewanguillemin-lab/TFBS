@@ -55,8 +55,23 @@
     text-wrap: pretty;
   }
 
+  /*
+   * Contour du focus clavier : contraste d'au moins 3:1 avec le fond qui l'entoure.
+   * Orange foncé sur fond clair, orange chantier sur vert forêt, vert forêt sur la bande orange du devis.
+   */
+  :root {
+    --couleur-focus: var(--color-orange-texte);
+  }
+  .fond-fonce,
+  .barre-mobile {
+    --couleur-focus: var(--color-orange-chantier);
+  }
+  .bandeau-devis {
+    --couleur-focus: var(--color-vert-foret);
+  }
+
   :focus-visible {
-    outline: 3px solid var(--color-orange-chantier);
+    outline: 3px solid var(--couleur-focus);
     outline-offset: 3px;
   }
 
