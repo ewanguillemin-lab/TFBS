@@ -1,0 +1,30 @@
+---
+// Page provisoire de l'étape 2 (socle) : sert à vérifier les deux constructions.
+// Elle sera remplacée par la vraie page d'accueil à l'étape 4.
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import { apercu } from '../lib/apercu';
+import { lien } from '../lib/lien';
+---
+
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {apercu && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href={lien('favicon.svg')} />
+    <link rel="icon" href={lien('favicon.ico')} sizes="32x32" />
+    <link rel="apple-touch-icon" href={lien('apple-touch-icon.png')} />
+    <Font cssVariable="--font-archivo" preload={[{ weight: '800' }]} />
+    <Font cssVariable="--font-barlow-condensed" />
+    <title>TFBS, travaux forestiers à Arzal (Morbihan)</title>
+  </head>
+  <body style="font-family: var(--font-archivo); margin: 2rem;">
+    <p style="font-family: var(--font-barlow-condensed); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;">
+      Travaux forestiers · Arzal (56)
+    </p>
+    <h1 style="font-weight: 800;">TFBS : site en construction</h1>
+    <p>{apercu ? 'Aperçu GitHub Pages' : 'Version tfbs.fr'}</p>
+    <p><a href={lien('robots.txt')}>robots.txt</a></p>
+  </body>
+</html>

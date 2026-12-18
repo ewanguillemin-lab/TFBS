@@ -1,0 +1,27 @@
+# Dépendances et build
+node_modules/
+dist/
+.astro/
+
+# Secrets (identifiants FTP OVH, SMTP)
+.env
+.env.*
+serveur/config-smtp.php
+serveur/donnees/
+
+# Le dépôt GitHub TFBS est public (GitHub Pages gratuit) :
+# les sources et les fichiers de travail restent sur l'ordinateur d'Ewan
+sources/
+CLAUDE.md
+PROMPT-DEMARRAGE.*
+config-claude/
+.claude/
+*.cmd
+
+# Système
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Journaux npm
+npm-debug.log*

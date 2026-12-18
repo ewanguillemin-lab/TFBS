@@ -1,0 +1,13 @@
+# Fins de ligne LF partout, sur Windows comme sur GitHub Actions.
+* text=auto eol=lf
+
+# Fichiers binaires : jamais touchés.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.mp4 binary
+*.webm binary
+*.woff2 binary
