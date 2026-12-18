@@ -1,10 +1,9 @@
 ---
 page: abattageDebardage
 ordre: 2
-icone: abattage
 surtitre: Prestation
-resume: "Abattage, façonnage et sortie des bois, y compris sur parcelles difficiles d’accès."
-intro: "Abattage, façonnage et sortie des bois au porteur forestier à grue, jusqu’au chargement des grumes. Pour les propriétaires forestiers, les agriculteurs, les collectivités et les entreprises."
+resume: "Arbres abattus, bois sortis, même en terrain difficile."
+intro: "Abattage, façonnage et sortie des bois au porteur forestier à grue, jusqu’au chargement des grumes."
 photo:
   src: ../../assets/photos/porteur-forestier-grue-gros-plan.jpg
   alt: Porteur forestier à grue avec son chargement de grumes
@@ -12,16 +11,16 @@ boutonSecondaire: { texte: Voir le matériel, page: materiel }
 blocs:
   surtitre: Ce qu’on fait
   titre: De l’arbre sur pied aux grumes chargées
-  intro: "Exploitation forestière d’une parcelle, coupe d’arbres, bois à sortir d’un terrain difficile : TFBS abat, façonne et sort les bois."
+  intro: "Exploitation forestière, coupe d’arbres, bois à sortir."
   cartes:
     - titre: Abattage
-      texte: Abattage des arbres à exploiter ou à retirer.
+      texte: Les arbres à exploiter ou à retirer.
     - titre: Façonnage
-      texte: Ébranchage et découpe des troncs en grumes.
+      texte: Ébranchage et découpe en grumes.
     - titre: Débardage
-      texte: Sortie des bois au porteur forestier à grue, y compris sur les parcelles difficiles d’accès.
+      texte: Sortie des bois au porteur forestier, même sur les parcelles difficiles.
     - titre: Évacuation
-      texte: Chargement et évacuation des grumes.
+      texte: Chargement des grumes.
       aConfirmer: "les grumes sont-elles évacuées par TFBS, laissées sur place, rachetées ?"
 pourQui:
   titre: Propriétaires, agriculteurs, collectivités

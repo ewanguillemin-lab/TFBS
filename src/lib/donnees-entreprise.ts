@@ -2,8 +2,9 @@
  * Identité et coordonnées de TFBS : la seule source pour tout le site
  * (en-tête, pied de page, barre mobile, page contact, devis, mentions légales, JSON-LD).
  *
- * Une information que Nicolas n'a pas encore donnée vaut « null » : le site affiche alors
- * le composant Manque (« [Téléphone] ») et `npm run build` le signale.
+ * Une information que Nicolas n'a pas encore donnée vaut « null » : le site ne l'affiche pas
+ * (aucun crochet visible, décision d'Ewan du 18/12/2026), mais le composant Manque laisse une marque
+ * invisible : `npm run build` la signale et `npm run build:final` refuse de construire.
  * Quand la réponse arrive : remplir la valeur ici, noter la date dans CLAUDE.md, reconstruire.
  *
  * Sources : registre officiel (sources/contenu/entreprise.md), décisions de CLAUDE.md.
@@ -37,15 +38,13 @@ export const entreprise = {
   /** À CONFIRMER (point ouvert n°13) : afficher ou non l'adresse du siège ailleurs que dans les mentions légales. */
   afficherAdresse: false,
 
+  /**
+   * Zone d'intervention (Ewan, 18/12/2026) : le Grand Ouest, Bretagne et Pays de la Loire.
+   * Pas de liste de communes ni de rayon autour d'Arzal sur le site : ça freine plus que ça n'aide.
+   */
   zone: {
-    /** Formule de la maquette, à valider (point ouvert n°3). */
-    formule: 'Bretagne Sud',
-    /** Départements d'intervention. À CONFIRMER (point ouvert n°3) : Loire-Atlantique, Ille-et-Vilaine ? */
-    departements: ['Morbihan'],
-    /** Communes citées sur la maquette, en exemple. À CONFIRMER (point ouvert n°3) : liste et rayon. */
-    communes: ['Arzal', 'La Roche-Bernard', 'Muzillac', 'Vannes', 'Questembert', 'Redon', 'Guérande', 'Pontchâteau'],
-    /** Passe à true quand Nicolas a validé la zone : la mention « liste à confirmer » disparaît. */
-    confirmee: false,
+    formule: 'Grand Ouest',
+    regions: ['Bretagne', 'Pays de la Loire'],
   },
 
   /** À CONFIRMER (point ouvert n°12) : fiche Google, Facebook, Instagram… (adresses complètes). */
@@ -64,8 +63,16 @@ export const legal = {
   tva: 'FR81847486404',
   naf: '02.40Z, services de soutien à l’exploitation forestière',
   directeurPublication: 'Nicolas Robert, gérant',
-  /** À recopier depuis la page officielle d'ovhcloud.com le jour de la mise en ligne. */
-  hebergeur: null as string | null,
+  /**
+   * Relevé le 18/12/2026 sur https://www.ovhcloud.com/fr/terms-and-conditions/ (à revérifier le jour de la mise en ligne).
+   * Le téléphone de l'hébergeur, obligatoire, n'y figure pas : à compléter.
+   */
+  hebergeur: {
+    nom: 'OVH SAS',
+    detail: 'SAS au capital de 50 000 000 €, RCS Lille Métropole 424 761 419 00045',
+    adresse: '2 rue Kellermann, 59100 Roubaix, France',
+    telephone: null as string | null,
+  },
 } as const;
 
 /** « 06 12 34 56 78 » -> « tel:+33612345678 ». */

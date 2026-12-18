@@ -1,8 +1,8 @@
 ---
 /**
  * Étapes numérotées.
- *   sombre : bandeau vert forêt, filet orange au-dessus de chaque étape (maquette 2)
- *   clair  : liste verticale avec numéros en carré orange (maquette 1, « Notre façon de travailler »)
+ *   grille : en colonnes, filet vert forêt et grand numéro orange (pages métier, sur fond clair)
+ *   liste  : liste verticale avec numéros en carré orange (page devis, « Et ensuite ? »)
  */
 import AConfirmer from './AConfirmer.astro';
 
@@ -14,20 +14,22 @@ interface Etape {
 
 interface Props {
   etapes: readonly Etape[];
-  variante?: 'sombre' | 'clair';
+  variante?: 'grille' | 'liste';
 }
 
-const { etapes, variante = 'sombre' } = Astro.props;
+const { etapes, variante = 'grille' } = Astro.props;
 ---
 
 {
-  variante === 'sombre' ? (
+  variante === 'grille' ? (
     <ol class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4" data-cascade>
       {etapes.map((etape, index) => (
-        <li class="border-t-[3px] border-orange-chantier pt-5">
-          <p class="surtitre">Étape {index + 1}</p>
-          <h3 class="titre-3 mt-2">{etape.titre}</h3>
-          {etape.texte && <p class="mt-2 text-[0.9375rem]">{etape.texte}</p>}
+        <li class="border-t-[3px] border-vert-foret pt-4">
+          <p class="font-libelle text-4xl font-bold leading-none text-orange-texte" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </p>
+          <h3 class="titre-3 mt-3">{etape.titre}</h3>
+          {etape.texte && <p class="mt-1.5 text-[0.9375rem]">{etape.texte}</p>}
           <AConfirmer texte={etape.aConfirmer} />
         </li>
       ))}

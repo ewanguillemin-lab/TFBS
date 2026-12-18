@@ -1,13 +1,12 @@
 ---
 /**
- * Haut des pages intérieures (maquette 2) : fond vert forêt, fil d'Ariane, surtitre, H1, intro, boutons,
- * photo à droite. Sans photo : la place réservée apparaît dans l'aperçu, et le texte prend toute la largeur sur tfbs.fr.
+ * Haut des pages intérieures : fond clair (plus de grand aplat vert, Ewan le 18/12/2026), fil d'Ariane, surtitre,
+ * H1, intro courte, boutons, photo à droite. Sans photo, le texte prend toute la largeur.
+ * La photo arrive avec un léger zoom arrière (CSS) : elle est affichée tout de suite, rien ne retarde la page.
  */
-import { apercu } from '../lib/apercu';
 import { lien } from '../lib/lien';
 import { pages, type Page } from '../lib/pages';
 import Bouton from './Bouton.astro';
-import EmplacementPhoto from './EmplacementPhoto.astro';
 import FilAriane from './FilAriane.astro';
 import Photo from './Photo.astro';
 
@@ -17,22 +16,20 @@ interface Props {
   surtitre: string;
   intro?: string;
   photo?: { src: ImageMetadata; alt: string } | null;
-  photoManquante?: string;
   boutonSecondaire?: { texte: string; href: string };
   /** false : pas de bouton devis (page devis elle-même, merci…). */
   boutonDevis?: boolean;
 }
 
-const { page, ariane, surtitre, intro, photo, photoManquante, boutonSecondaire, boutonDevis = true } = Astro.props;
-const colonne = Boolean(photo || (photoManquante && apercu));
+const { page, ariane, surtitre, intro, photo, boutonSecondaire, boutonDevis = true } = Astro.props;
 ---
 
-<section class="fond-fonce pb-16 pt-8 lg:pb-20 lg:pt-10">
-  <div class:list={['conteneur grid items-center gap-10', colonne && 'lg:grid-cols-2 lg:gap-16']}>
-    <div>
+<section class="bandeau-page">
+  <div class:list={['conteneur grid items-center gap-10', photo && 'lg:grid-cols-[1.05fr_1fr] lg:gap-16']}>
+    <div class="py-2">
       <FilAriane chemin={ariane} />
-      <p class="surtitre mt-8">{surtitre}</p>
-      <h1 class="titre-page mt-3">{page.h1}</h1>
+      <p class="surtitre mt-8 flex items-center gap-3"><span class="trait-orange" aria-hidden="true"></span>{surtitre}</p>
+      <h1 class="titre-page mt-4">{page.h1}</h1>
       {intro && <p class="chapo mt-6 max-w-2xl">{intro}</p>}
       <slot />
       {
@@ -44,7 +41,7 @@ const colonne = Boolean(photo || (photoManquante && apercu));
               </Bouton>
             )}
             {boutonSecondaire && (
-              <Bouton href={boutonSecondaire.href} variante="contour" large>
+              <Bouton href={boutonSecondaire.href} variante="contour-fonce" large>
                 {boutonSecondaire.texte}
               </Bouton>
             )}
@@ -53,25 +50,57 @@ const colonne = Boolean(photo || (photoManquante && apercu));
       }
     </div>
     {
-      photo ? (
-        <Photo
-          src={photo.src}
-          alt={photo.alt}
-          sizes="(min-width: 75rem) 34rem, (min-width: 64rem) 45vw, 100vw"
-          class="aspect-[4/3] w-full object-cover"
-          prioritaire
-        />
-      ) : (
-        photoManquante && <EmplacementPhoto libelle={photoManquante} />
+      photo && (
+        <div class="bandeau-page-photo">
+          <Photo
+            src={photo.src}
+            alt={photo.alt}
+            sizes="(min-width: 75rem) 34rem, (min-width: 64rem) 45vw, 100vw"
+            class="aspect-[4/3] w-full object-cover lg:aspect-[5/4]"
+            prioritaire
+          />
+        </div>
       )
     }
   </div>
 </section>
 
 <style>
+  .bandeau-page {
+    padding-block: 1.75rem 3.5rem;
+    border-bottom: 1px solid var(--color-trait);
+    @media (width >= 64rem) {
+      padding-block: 2.5rem 4.5rem;
+    }
+  }
+  .trait-orange {
+    display: inline-block;
+    width: 2rem;
+    height: 3px;
+    background-color: var(--color-orange-chantier);
+  }
   .titre-page {
     font-size: clamp(2.375rem, 1.6rem + 3.2vw, 4.25rem);
     line-height: 1;
     letter-spacing: -0.03em;
+  }
+  /* Cadre de la photo : un aplat orange décalé derrière, comme une cale de chantier. */
+  .bandeau-page-photo {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0.75rem 0.75rem 0 var(--color-sable);
+    @media (width >= 64rem) {
+      box-shadow: 1.25rem 1.25rem 0 var(--color-sable);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bandeau-page-photo :global(img) {
+      animation: zoom-arriere 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+  }
+  @keyframes zoom-arriere {
+    from {
+      scale: 1.08;
+    }
   }
 </style>

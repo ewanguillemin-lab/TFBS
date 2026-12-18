@@ -1,10 +1,9 @@
 ---
 page: demontage
 ordre: 3
-icone: demontage
 surtitre: Prestation
-resume: "Près d’une maison, d’une ligne ou d’une route : l’arbre est démonté pièce par pièce, à la grue si besoin."
-intro: "Près d’une maison, d’une ligne ou d’une route, un arbre ne peut pas tomber d’un bloc. Il est démonté pièce par pièce par un grimpeur, à la grue si besoin."
+resume: "Les arbres délicats, démontés pièce par pièce."
+intro: "Près d’une maison, d’une ligne ou d’une route, l’arbre est démonté pièce par pièce, à la grue si besoin."
 photo:
   src: ../../assets/photos/grue-levage-demontage-pin-maisons.jpg
   alt: Grue de levage installée pour démonter un pin entre deux maisons
@@ -13,13 +12,13 @@ blocs:
   titre: Pièce par pièce, du haut vers le bas
   cartes:
     - titre: Démontage
-      texte: Le grimpeur coupe l’arbre par morceaux, en commençant par le haut.
+      texte: Le grimpeur coupe par morceaux, du haut vers le bas.
     - titre: Rétention
-      texte: Les morceaux sont retenus par des cordes et descendus sans chute libre.
+      texte: Les morceaux descendent retenus par des cordes.
     - titre: Grue de levage
-      texte: Quand la place manque, les morceaux sont levés et déposés à la grue.
+      texte: Quand la place manque, tout part à la grue.
     - titre: Espaces restreints
-      texte: Entre deux maisons, au-dessus d’une toiture, près d’une ligne ou d’une route.
+      texte: Entre deux maisons, au-dessus d’un toit, près d’une route.
 pourQui:
   titre: Particuliers, collectivités, entreprises
   tags: [Particuliers, Collectivités, Entreprises, Gestionnaires de réseaux]

@@ -1,5 +1,5 @@
 ---
-/** Photos de chantier avec légende, en grille. */
+/** Photos de chantier avec légende, en grille. Chaque photo se dévoile en arrivant à l'écran (data-revele). */
 import Photo from './Photo.astro';
 
 interface Props {
@@ -9,20 +9,31 @@ interface Props {
 const { photos } = Astro.props;
 ---
 
-<ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-cascade>
+<ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
   {
     photos.map((photo) => (
       <li>
-        <figure>
-          <Photo
-            src={photo.src}
-            alt={photo.alt}
-            sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 50vw, 100vw"
-            class="aspect-[4/5] w-full object-cover"
-          />
+        <figure class="galerie-figure">
+          <div class="overflow-hidden" data-revele>
+            <Photo
+              src={photo.src}
+              alt={photo.alt}
+              sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 50vw, 100vw"
+              class="galerie-photo aspect-[4/5] w-full object-cover"
+            />
+          </div>
           {photo.legende && <figcaption class="mt-3 text-[0.9375rem]">{photo.legende}</figcaption>}
         </figure>
       </li>
     ))
   }
 </ul>
+
+<style>
+  .galerie-figure :global(.galerie-photo) {
+    transition: scale 0.6s ease-out;
+  }
+  .galerie-figure:hover :global(.galerie-photo) {
+    scale: 1.04;
+  }
+</style>

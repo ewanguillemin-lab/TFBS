@@ -21,16 +21,20 @@ const page = pages.mentionsLegales;
         Siège : {legal.siege}<br />
         {legal.rcs}<br />
         SIRET : {legal.siret}<br />
-        TVA intracommunautaire : {legal.tva}<br />
-        Téléphone : {entreprise.telephone ?? <Manque>Téléphone</Manque>}<br />
-        E-mail : {entreprise.email ?? <Manque>E-mail</Manque>}
+        TVA intracommunautaire : {legal.tva}
+        {entreprise.telephone ? <><br />Téléphone : {entreprise.telephone}</> : <Manque>Téléphone</Manque>}
+        {entreprise.email ? <><br />E-mail : {entreprise.email}</> : <Manque>E-mail</Manque>}
       </p>
 
       <h2>Directeur de la publication</h2>
       <p>{legal.directeurPublication}</p>
 
       <h2>Hébergeur</h2>
-      <p>{legal.hebergeur ?? <Manque>Coordonnées de l’hébergeur OVH</Manque>}</p>
+      <p>
+        {legal.hebergeur.nom}, {legal.hebergeur.detail}<br />
+        {legal.hebergeur.adresse}
+        {legal.hebergeur.telephone ? <><br />Téléphone : {legal.hebergeur.telephone}</> : <Manque>Téléphone de l’hébergeur</Manque>}
+      </p>
 
       <h2>Photos et contenus</h2>
       <p>

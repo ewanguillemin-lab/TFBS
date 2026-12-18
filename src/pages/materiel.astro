@@ -1,5 +1,5 @@
 ---
-/** Le matériel : une fiche par machine (collection materiel), caractéristiques confirmées seulement. */
+/** Le matériel : liste non exhaustive, une photo et un nom par machine (Ewan, 18/12/2026). */
 import { getCollection } from 'astro:content';
 import photoBandeau from '../assets/photos/porteur-forestier-six-roues-route.jpg';
 import AConfirmer from '../components/AConfirmer.astro';
@@ -18,14 +18,17 @@ const machines = (await getCollection('materiel')).sort((a, b) => a.data.ordre -
     page={page}
     ariane={[page]}
     surtitre="Matériel"
-    intro="Broyeur forestier, porteur forestier à grue, grue de levage et équipement de grimpe : le matériel des chantiers de broyage, de débardage, de démontage et d’élagage."
+    intro="Broyeur, porteur, grue, grimpe : le matériel de nos chantiers."
     photo={{ src: photoBandeau, alt: 'Porteur forestier à grue sur une route de campagne' }}
   />
   <AConfirmer texte="porteur vert vif à 6 roues (photo du bandeau) : est-il à TFBS ? Et le porte-engin ? (point ouvert n°6)" />
 
   <section class="section">
-    <div class="conteneur grid gap-6 md:grid-cols-2" data-cascade>
-      {machines.map((machine) => <FicheMachine machine={machine} titre="h2" />)}
+    <div class="conteneur">
+      <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2">
+        {machines.map((machine) => <FicheMachine machine={machine} titre="h2" />)}
+      </div>
+      <p class="mt-10 text-[0.9375rem] text-texte/75">Liste non exhaustive.</p>
     </div>
   </section>
 

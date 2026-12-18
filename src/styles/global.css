@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 /*
- * Tokens de l'identité TFBS (CLAUDE.md, accordés au logo B « Estuaire »).
- * Ne pas modifier sans l'accord d'Ewan. Utilisables en classes Tailwind : bg-vert-foret, text-orange-texte…
+ * Tokens de l'identité TFBS. Vert forêt et orange : ceux du logo B « Estuaire ».
+ * Fonds et texte éclaircis le 18/12/2026 à la demande d'Ewan (site plus lisible, moins de grands aplats sombres).
+ * Utilisables en classes Tailwind : bg-vert-foret, text-orange-texte…
  */
 @theme {
-  --color-vert-foret: #14251c; /* fonds sombres, titres */
-  --color-sapin: #2c4a38; /* bandeaux, en-têtes de cartes */
-  --color-sciure: #f6f3ec; /* fond clair principal */
-  --color-sable: #e8e1d1; /* fond clair secondaire, cartes */
-  --color-orange-chantier: #d9752b; /* boutons et accents sur fond sombre, texte foncé dessus */
-  --color-orange-texte: #a24e1a; /* texte orange sur fond clair */
-  --color-texte: #3b4741; /* texte courant */
-  --color-trait: #cfc6b2; /* filets, bordures */
+  --color-vert-foret: #14251c; /* en-tête, pied de page, titres */
+  --color-sapin: #2c4a38; /* survols, petits aplats */
+  --color-sciure: #faf9f6; /* fond clair principal (blanc chaud) */
+  --color-sable: #eef2ec; /* fond clair secondaire, vert très pâle */
+  --color-orange-chantier: #d9752b; /* boutons et accents, texte vert forêt dessus */
+  --color-orange-texte: #9c4a18; /* texte orange sur fond clair : 5,4:1 au moins */
+  --color-texte: #26302b; /* texte courant, presque noir */
+  --color-trait: #d3dbd1; /* filets, bordures */
 
   --breakpoint-xs: 26rem;
 }
@@ -35,7 +36,10 @@
     color: var(--color-texte);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
-    line-height: 1.6;
+    line-height: 1.65;
+    @media (width >= 64rem) {
+      font-size: 1.125rem;
+    }
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -178,17 +182,37 @@
   .fond-fonce .lien-texte {
     color: var(--color-orange-chantier);
   }
+}
 
-  /*
-   * Information que Nicolas n'a pas encore donnée (composant Manque) : « [Téléphone] ».
-   * Visible exprès dans l'aperçu ; la version finale signale chaque occurrence à la construction.
-   */
-  .manque {
-    background-image: linear-gradient(transparent 55%, color-mix(in srgb, var(--color-orange-chantier) 35%, transparent) 55%);
-    border-bottom: 1px dashed currentColor;
+/*
+ * Bande qui défile (accueil) : deux copies du même texte, la seconde cachée aux lecteurs d'écran.
+ * Arrêtée si le visiteur a demandé moins d'animations.
+ */
+@layer components {
+  .defilant {
+    display: flex;
+    overflow: hidden;
     white-space: nowrap;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
+  }
+  .defilant-piste {
+    display: flex;
+    flex-shrink: 0;
+    gap: 2.5rem;
+    padding-right: 2.5rem;
+    animation: defiler 38s linear infinite;
+  }
+  .defilant:hover .defilant-piste {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .defilant-piste {
+      animation: none;
+    }
+  }
+}
+@keyframes defiler {
+  to {
+    translate: -100% 0;
   }
 }
 

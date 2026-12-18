@@ -5,10 +5,8 @@ import AConfirmer from '../../components/AConfirmer.astro';
 import BandeauDevis from '../../components/BandeauDevis.astro';
 import BandeauPage from '../../components/BandeauPage.astro';
 import Galerie from '../../components/Galerie.astro';
-import Manque from '../../components/Manque.astro';
 import TitreSection from '../../components/TitreSection.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { apercu } from '../../lib/apercu';
 import { lien } from '../../lib/lien';
 import { pages, type Page } from '../../lib/pages';
 
@@ -36,7 +34,7 @@ const enBref = [
   { libelle: 'Commune', valeur: data.commune },
   { libelle: 'Date', valeur: data.date },
   { libelle: 'Durée', valeur: data.duree },
-].filter((ligne) => ligne.valeur !== null || apercu);
+].filter((ligne) => ligne.valeur !== null);
 ---
 
 <BaseLayout page={page} ariane={[pages.realisations, page]}>
@@ -77,7 +75,7 @@ const enBref = [
             enBref.map((ligne) => (
               <div>
                 <dt class="text-texte/80">{ligne.libelle}</dt>
-                <dd class="font-semibold text-vert-foret">{ligne.valeur ?? <Manque>{ligne.libelle}</Manque>}</dd>
+                <dd class="font-semibold text-vert-foret">{ligne.valeur}</dd>
               </div>
             ))
           }

@@ -14,7 +14,7 @@ const colonnes = [
   { titre: 'Prestations', liens: [...metiers, pages.boisChauffage] },
   { titre: 'Vous êtes', liens: profils },
 ];
-const liensBas = [pages.entreprise, pages.mentionsLegales, pages.confidentialite];
+const liensBas = [pages.mentionsLegales, pages.confidentialite];
 const annee = new Date().getFullYear();
 ---
 
@@ -27,12 +27,9 @@ const annee = new Date().getFullYear();
           <span class="marque-nom">Travaux forestiers <br />Bretagne Sud</span>
           <span class="sr-only">, retour à l’accueil</span>
         </a>
-        <p>
-          Entreprise de travaux forestiers créée en {entreprise.anneeCreation}, basée à {entreprise.commune} dans le
-          {entreprise.departement}.
-        </p>
-        <a href={lien(pages.zone.chemin)} class="lien-fleche">
-          Zone d’intervention <Icone nom="fleche" class="size-4" />
+        <p>Broyage forestier, abattage, débardage, démontage et élagage dans le {entreprise.zone.formule}.</p>
+        <a href={lien(pages.devis.chemin)} class="lien-fleche">
+          Demander un devis <Icone nom="fleche" class="size-4" />
         </a>
       </div>
 
@@ -54,21 +51,32 @@ const annee = new Date().getFullYear();
       <div>
         <p class="surtitre">Contact</p>
         <ul class="pied-liste">
-          <li>
-            {
-              entreprise.telephone ? (
+          {
+            entreprise.telephone ? (
+              <li>
                 <a href={lienTelephone(entreprise.telephone)}>{entreprise.telephone}</a>
-              ) : (
-                <Manque>Téléphone</Manque>
-              )
-            }
+              </li>
+            ) : (
+              <Manque>Téléphone</Manque>
+            )
+          }
+          {
+            entreprise.email ? (
+              <li>
+                <a href={`mailto:${entreprise.email}`}>{entreprise.email}</a>
+              </li>
+            ) : (
+              <Manque>E-mail</Manque>
+            )
+          }
+          <li>
+            <a href={lien(pages.contact.chemin)}>Nous contacter</a>
           </li>
           <li>
-            {entreprise.email ? <a href={`mailto:${entreprise.email}`}>{entreprise.email}</a> : <Manque>E-mail</Manque>}
+            <a href={lien(pages.zone.chemin)}>{entreprise.zone.regions.join(', ')}</a>
           </li>
-          <li>{entreprise.commune} ({entreprise.codePostal}), {entreprise.departement}</li>
           <li>
-            <a href={lien(pages.contact.chemin)}>Page contact</a>
+            <a href={lien(pages.entreprise.chemin)}>L’entreprise</a>
           </li>
         </ul>
       </div>

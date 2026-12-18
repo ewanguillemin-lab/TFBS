@@ -3,13 +3,14 @@
  * Bouton-lien aux angles droits, comme sur les maquettes.
  *   orange   : plein orange chantier, texte vert forêt (l'action principale : le devis)
  *   contour  : contour clair sur fond sombre ou photo (« Voir nos chantiers »)
+ *   contour-fonce : contour vert forêt sur fond clair
  *   foret    : plein vert forêt sur fond clair (« Parler de votre chantier »)
  */
 import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends HTMLAttributes<'a'> {
   href: string;
-  variante?: 'orange' | 'contour' | 'foret';
+  variante?: 'orange' | 'contour' | 'contour-fonce' | 'foret';
   /** Pleine largeur sur téléphone (bandeaux), largeur du texte ensuite. */
   large?: boolean;
 }
@@ -54,6 +55,15 @@ const { variante = 'orange', large = false, class: classe, ...attributs } = Astr
   .bouton-contour:hover {
     background-color: var(--color-sciure);
     color: var(--color-vert-foret);
+  }
+
+  .bouton-contour-fonce {
+    border-color: var(--color-vert-foret);
+    color: var(--color-vert-foret);
+  }
+  .bouton-contour-fonce:hover {
+    background-color: var(--color-vert-foret);
+    color: var(--color-sciure);
   }
 
   .bouton-foret {

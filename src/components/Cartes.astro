@@ -1,11 +1,9 @@
 ---
 /**
- * Cartes blanches (« Ce qu'on broie », maquette 2). Une carte sans texte (null) attend une réponse de Nicolas :
- * dans l'aperçu elle s'affiche avec « [À compléter] », sur tfbs.fr elle disparaît.
+ * Cartes blanches (« Ce qu'on broie »). Une carte sans texte (null) attend une réponse de Nicolas :
+ * elle n'est pas affichée (aucun crochet visible, décision d'Ewan du 18/12/2026).
  */
-import { apercu } from '../lib/apercu';
 import AConfirmer from './AConfirmer.astro';
-import Manque from './Manque.astro';
 
 interface Carte {
   titre: string;
@@ -17,21 +15,38 @@ interface Props {
   cartes: readonly Carte[];
 }
 
-const cartes = Astro.props.cartes.filter((carte) => carte.texte !== null || apercu);
+const cartes = Astro.props.cartes.filter((carte) => carte.texte !== null);
 ---
 
 {
   cartes.length > 0 && (
     <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-cascade>
       {cartes.map((carte) => (
-        <li class="border border-trait bg-white p-6">
+        <li class="carte">
           <h3 class="titre-3">{carte.titre}</h3>
-          <p class="mt-3 text-[0.9375rem]">
-            {carte.texte ?? <Manque>À compléter</Manque>}
-          </p>
+          <p class="mt-2 text-[0.9375rem]">{carte.texte}</p>
           <AConfirmer texte={carte.aConfirmer} />
         </li>
       ))}
     </ul>
   )
 }
+
+<style>
+  .carte {
+    padding: 1.5rem;
+    border: 1px solid var(--color-trait);
+    border-top: 3px solid var(--color-orange-chantier);
+    background-color: #fff;
+    transition: translate 0.25s ease-out, box-shadow 0.25s ease-out;
+  }
+  .carte:hover {
+    translate: 0 -4px;
+    box-shadow: 0 0.75rem 1.5rem rgb(20 37 28 / 0.08);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carte:hover {
+      translate: none;
+    }
+  }
+</style>

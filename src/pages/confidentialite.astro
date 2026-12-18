@@ -22,8 +22,8 @@ const page = pages.confidentialite;
     <div class="conteneur texte-legal">
       <h2>Responsable du traitement</h2>
       <p>
-        {legal.denomination}, {legal.siege}, représentée par {legal.directeurPublication}. Contact :
-        {entreprise.email ?? <Manque>E-mail</Manque>}.
+        {legal.denomination}, {legal.siege}, représentée par {legal.directeurPublication}.
+        {entreprise.email ? <>Contact : {entreprise.email}.</> : <Manque>E-mail</Manque>}
       </p>
 
       <h2>Données collectées</h2>
@@ -47,7 +47,10 @@ const page = pages.confidentialite;
       </p>
 
       <h2>Durée de conservation</h2>
-      <p><Manque>Durée de conservation</Manque></p>
+      <p>
+        Vos données sont gardées le temps de traiter votre demande et de suivre le chantier, puis supprimées.
+        <Manque>Durée de conservation précise</Manque>
+      </p>
 
       <h2>Protection contre les envois abusifs</h2>
       <p>
@@ -61,7 +64,7 @@ const page = pages.confidentialite;
       <h2>Vos droits</h2>
       <p>
         Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, vous opposer à leur
-        traitement ou en demander la limitation, en écrivant à {entreprise.email ?? <Manque>E-mail</Manque>}. Si
+        traitement ou en demander la limitation, en écrivant à {entreprise.email ?? `${legal.denomination}, ${legal.siege}`}. Si
         la réponse ne vous satisfait pas, vous pouvez adresser une réclamation à la CNIL (cnil.fr).
       </p>
     </div>

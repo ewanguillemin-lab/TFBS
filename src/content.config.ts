@@ -41,14 +41,12 @@ const metiers = defineCollection({
     z.object({
       page: cleDePage,
       ordre: z.number(),
-      icone: z.enum(['broyage', 'abattage', 'demontage', 'elagage', 'bois']),
       surtitre: z.string(),
       /** Texte court de la carte sur l'accueil. */
       resume: z.string(),
       intro: z.string(),
-      /** null : pas encore de photo ; « photoManquante » décrit celle à demander (visible dans l'aperçu). */
+      /** null : pas encore de photo (le bandeau prend alors toute la largeur). */
       photo: photo(contexte).nullable(),
-      photoManquante: z.string().optional(),
       boutonSecondaire: z.object({ texte: z.string(), page: cleDePage }).optional(),
       blocs: bloc.optional(),
       etapes: bloc.optional(),
@@ -74,8 +72,6 @@ const profils = defineCollection({
       intro: z.string(),
       photo: photo(contexte),
       interventions: z.array(z.object({ page: cleDePage, texte: z.string() })),
-      /** Ce que Nicolas doit fournir pour ce profil (références, documents), visible dans l'aperçu seulement. */
-      aFournir: z.array(z.string()).default([]),
       bandeau: z.string(),
       aConfirmer: z.array(z.string()).default([]),
     }),
@@ -87,11 +83,8 @@ const materiel = defineCollection({
     z.object({
       nom: z.string(),
       ordre: z.number(),
-      role: z.string(),
+      /** Liste non exhaustive du matériel, sans caractéristiques (Ewan, 18/12/2026). */
       photo: photo(contexte).nullable(),
-      photoManquante: z.string().optional(),
-      /** Valeur « null » : cachée sur tfbs.fr, « [à confirmer] » dans l'aperçu. */
-      caracteristiques: z.array(z.object({ libelle: z.string(), valeur: z.string().nullable() })).default([]),
       /** Machine de TFBS, louée, ou pas encore su. */
       proprietaire: z.enum(['tfbs', 'location']).nullable(),
       aConfirmer: z.array(z.string()).default([]),

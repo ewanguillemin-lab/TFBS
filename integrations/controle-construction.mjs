@@ -148,7 +148,7 @@ export default function controleConstruction({ apercu }) {
         if (manques.size > 0) {
           const liste = [...manques].map(([libelle, noms]) => `${libelle} (${noms.size} page(s))`).join(', ');
           if (MISE_EN_LIGNE) erreurs.push(`informations à compléter avant la mise en ligne : ${liste}`);
-          else logger.warn(`À compléter avec Nicolas (affiché entre crochets) : ${liste}`);
+          else logger.warn(`À compléter avec Nicolas (marque invisible, bloquante pour build:final) : ${liste}`);
         }
 
         if (erreurs.length > 0) {

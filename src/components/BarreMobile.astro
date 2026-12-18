@@ -1,12 +1,13 @@
 ---
 /**
  * Barre fixe en bas de l'écran sur téléphone (maquette 4) : Appeler (vert forêt) / Demander un devis (orange).
- * Tant que le numéro n'est pas connu, « Appeler » mène à la page contact et la construction le signale.
+ * Tant que le numéro n'est pas connu, « Nous contacter » mène à la page contact et la construction le signale.
  */
 import { entreprise, lienTelephone } from '../lib/donnees-entreprise';
 import { lien } from '../lib/lien';
 import { pages } from '../lib/pages';
 import Icone from './Icone.astro';
+import Manque from './Manque.astro';
 
 const telephone = entreprise.telephone;
 ---
@@ -19,9 +20,9 @@ const telephone = entreprise.telephone;
         Appeler
       </a>
     ) : (
-      <a href={lien(pages.contact.chemin)} class="barre-appeler" data-manque="Téléphone">
-        <Icone nom="telephone" />
-        Appeler
+      <a href={lien(pages.contact.chemin)} class="barre-appeler">
+        <Manque>Téléphone</Manque>
+        Nous contacter
       </a>
     )
   }

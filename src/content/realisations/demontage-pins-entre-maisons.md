@@ -23,17 +23,17 @@ photos:
   - src: ../../assets/photos/grimpeur-elagueur-pin-lierre.jpg
     alt: Grimpeur encordé sur un pin couvert de lierre
     legende: Grimpeur encordé sur un pin couvert de lierre.
-    accueil: true
   - src: ../../assets/photos/grimpeur-tronc-elingue-grue.jpg
     alt: Tronc de pin élingué à la grue avant la coupe
     legende: Le tronc est élingué à la grue avant la coupe.
+    accueil: true
   - src: ../../assets/photos/porteur-forestier-grue-chargement-grumes.jpg
     alt: Porteur forestier à grue chargeant des grumes de pin
     legende: Chargement des grumes au porteur forestier.
-    accueil: true
   - src: ../../assets/photos/porteur-forestier-grume-lierre.jpg
     alt: Grume de pin couverte de lierre saisie par la grue du porteur forestier
     legende: Une grume couverte de lierre saisie par la grue du porteur.
+    accueil: true
 accordClient: false
 aConfirmer:
   - "toutes ces photos sont-elles du même chantier ? commune, date, durée, nombre d’arbres"

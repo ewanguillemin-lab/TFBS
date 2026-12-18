@@ -1,5 +1,5 @@
 ---
-/** Demande de devis chantier (maquette 3) : formulaire à gauche, déroulé et téléphone à droite. */
+/** Demande de devis chantier (maquette 3) : formulaire à gauche, déroulé (devis sur visite) et téléphone à droite. */
 import photoGrimpeur from '../assets/photos/grimpeur-elagueur-pin-lierre.jpg';
 import AConfirmer from '../components/AConfirmer.astro';
 import BandeauPage from '../components/BandeauPage.astro';
@@ -15,7 +15,7 @@ import { pages } from '../lib/pages';
 const page = pages.devis;
 const suite = [
   { titre: 'Nous lisons votre demande', texte: 'Les photos et la description aident à préparer le chantier.' },
-  { titre: 'Nous vous recontactons', texte: 'Pour préciser l’accès, la surface ou la date.' },
+  { titre: 'Nous venons voir le terrain', texte: 'Pour préciser l’accès, la surface et le matériel.' },
   { titre: 'Vous recevez le devis', texte: 'Avec le prix et le délai d’intervention.' },
 ];
 ---
@@ -35,25 +35,25 @@ const suite = [
       <aside class="grid content-start gap-8">
         <div class="border border-trait bg-white p-7">
           <h2 class="surtitre">Et ensuite ?</h2>
-          <Etapes etapes={suite} variante="clair" />
-          <AConfirmer texte="délai de réponse aux demandes ; visite sur place avant le devis ; devis gratuit ?" />
+          <Etapes etapes={suite} variante="liste" />
+          <AConfirmer texte="délai de réponse aux demandes ; devis gratuit ?" />
         </div>
-        <div class="fond-fonce p-7">
-          <h2 class="surtitre">Plutôt par téléphone ?</h2>
-          <p class="mt-4 text-2xl font-extrabold text-sciure">
-            {
-              entreprise.telephone ? (
+        {
+          entreprise.telephone ? (
+            <div class="fond-fonce p-7">
+              <h2 class="surtitre">Plutôt par téléphone ?</h2>
+              <p class="mt-4 text-2xl font-extrabold text-sciure">
                 <a href={lienTelephone(entreprise.telephone)} class="inline-flex items-center gap-3 no-underline">
                   <Icone nom="telephone" class="size-6 text-orange-chantier" />
                   {entreprise.telephone}
                 </a>
-              ) : (
-                <Manque>Téléphone</Manque>
-              )
-            }
-          </p>
-          {entreprise.horaires && <p class="mt-2">{entreprise.horaires}</p>}
-        </div>
+              </p>
+              {entreprise.horaires && <p class="mt-2">{entreprise.horaires}</p>}
+            </div>
+          ) : (
+            <Manque>Téléphone</Manque>
+          )
+        }
         <Photo
           src={photoGrimpeur}
           alt="Grimpeur-élagueur encordé sur un pin couvert de lierre"

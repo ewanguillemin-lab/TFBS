@@ -1,13 +1,12 @@
 ---
 /**
- * En-tête (maquettes 1 et 4) : fond vert forêt, logo B négatif + « Travaux forestiers / Bretagne Sud » en HTML,
- * menu, téléphone, bouton devis.
+ * En-tête : fond vert forêt, logo B négatif + « Travaux forestiers Bretagne Sud » sur une ligne (Ewan, 18/12/2026),
+ * menu, téléphone (quand il sera connu), bouton devis.
  *   - Ordinateur : menu en ligne, « Prestations » et « Vous êtes » ouvrent une petite liste (<details>, sans JavaScript ;
  *     le script ajoute seulement la fermeture par Échap et par un clic à côté).
  *   - Téléphone et tablette : bouton carré « Menu » qui ouvre un panneau plein écran (popover natif, sans JavaScript).
  */
 import logo from '../assets/logo/TFBS-logo-entete-negatif.svg';
-import { apercu } from '../lib/apercu';
 import { entreprise, lienTelephone } from '../lib/donnees-entreprise';
 import { estPageCourante, lien } from '../lib/lien';
 import { metiers, pages, profils, type Page } from '../lib/pages';
@@ -22,23 +21,17 @@ const sousMenus: { titre: string; liens: readonly Page[]; discret: readonly Page
   { titre: 'Prestations', liens: metiers, discret: [pages.boisChauffage] },
   { titre: 'Vous êtes', liens: profils, discret: [] },
 ];
-const liensSimples = [pages.materiel, pages.realisations, pages.zone];
-const liensMobile = [...liensSimples, pages.entreprise, pages.contact];
+// Zone d'intervention et entreprise : dans le menu du téléphone et le pied de page. La ligne de l'ordinateur
+// garde ainsi la place du nom « Travaux forestiers Bretagne Sud » sur une ligne.
+const liensSimples = [pages.materiel, pages.realisations];
+const liensMobile = [pages.materiel, pages.realisations, pages.zone, pages.entreprise, pages.contact];
 ---
-
-{
-  apercu && (
-    <p class="bandeau-apercu">
-      Aperçu de travail, invisible sur Google. Les mentions entre crochets sont à compléter.
-    </p>
-  )
-}
 
 <header class="entete fond-fonce">
   <div class="entete-ligne">
     <a href={lien(pages.accueil.chemin)} class="marque" aria-current={courant(pages.accueil.chemin)}>
       <img src={logo.src} width={logo.width} height={logo.height} alt="TFBS" class="marque-logo" />
-      <span class="marque-nom">Travaux forestiers <br />Bretagne Sud</span>
+      <span class="marque-nom">Travaux forestiers Bretagne Sud</span>
       <span class="sr-only">, retour à l’accueil</span>
     </a>
 
@@ -92,9 +85,7 @@ const liensMobile = [...liensSimples, pages.entreprise, pages.contact];
             {entreprise.telephone}
           </a>
         ) : (
-          <span class="entete-telephone">
-            <Manque>Téléphone</Manque>
-          </span>
+          <Manque>Téléphone</Manque>
         )
       }
       <Bouton href={lien(pages.devis.chemin)} class="entete-devis">Demander un devis</Bouton>
@@ -187,18 +178,6 @@ const liensMobile = [...liensSimples, pages.entreprise, pages.contact];
 </script>
 
 <style>
-  .bandeau-apercu {
-    padding: 0.5rem 1.25rem;
-    background-color: var(--color-orange-chantier);
-    color: var(--color-vert-foret);
-    font-family: var(--font-libelle);
-    font-weight: 600;
-    font-size: 0.9375rem;
-    line-height: 1.3;
-    letter-spacing: 0.02em;
-    text-align: center;
-  }
-
   .entete {
     position: relative;
     z-index: 40;
@@ -246,26 +225,28 @@ const liensMobile = [...liensSimples, pages.entreprise, pages.contact];
     width: auto;
     height: 1.875rem;
     @media (width >= 48rem) {
-      height: 2.625rem;
+      height: 2.25rem;
     }
   }
+  /* « Travaux forestiers Bretagne Sud » sur une seule ligne, à côté du logo. */
   .marque-nom {
+    display: none;
     padding-left: 0.75rem;
     border-left: 1px solid color-mix(in srgb, var(--color-sciure) 35%, transparent);
     font-weight: 600;
     font-size: 0.625rem;
-    line-height: 1.35;
-    letter-spacing: 0.12em;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     white-space: nowrap;
-    @media (width >= 48rem) {
+    /* Téléphones étroits, et entre la tablette et l'écran large : la place manque, le logo suffit. */
+    @media ((width >= 31rem) and (width < 64rem)) or (width >= 76rem) {
+      display: inline;
+    }
+    @media (width >= 76rem) {
       padding-left: 1rem;
       font-size: 0.6875rem;
-      letter-spacing: 0.14em;
-    }
-    /* Très petits téléphones, et entre la tablette et le grand écran : la place manque, le logo suffit. */
-    @media (width < 23rem) or ((width >= 64rem) and (width < 85rem)) {
-      display: none;
+      letter-spacing: 0.12em;
     }
   }
 

@@ -10,7 +10,6 @@ import { apercu } from '../lib/apercu';
 import { entreprise } from '../lib/donnees-entreprise';
 import { lien } from '../lib/lien';
 import { pages } from '../lib/pages';
-import Manque from './Manque.astro';
 
 const profils = ['Collectivité', 'Entreprise ou BTP', 'Agriculteur ou forestier', 'Particulier'];
 const prestations = ['Broyage forestier', 'Abattage et débardage', 'Abattage par démontage', 'Élagage', 'Bois de chauffage', 'Autre'];
@@ -20,8 +19,8 @@ const delais = ['Urgent', 'Dans le mois', 'Dans les 3 mois', 'Pas de date préci
 <div class="formulaire" data-merci={lien(pages.merci.chemin)}>
   <div id="demande-refusee" class="retour" role="alert" tabindex="-1">
     <p class="font-semibold" data-message>
-      La demande n’a pas pu être envoyée. Vérifiez les champs et la taille des photos, ou appelez-nous au {
-        entreprise.telephone ?? <Manque>Téléphone</Manque>
+      La demande n’a pas pu être envoyée. Vérifiez les champs et la taille des photos{
+        entreprise.telephone ? `, ou appelez-nous au ${entreprise.telephone}` : ''
       }.
     </p>
   </div>
@@ -29,7 +28,7 @@ const delais = ['Urgent', 'Dans le mois', 'Dans les 3 mois', 'Pas de date préci
   {
     apercu && (
       <p class="avis-apercu">
-        Formulaire actif sur tfbs.fr. En attendant, appelez-nous au {entreprise.telephone ?? <Manque>Téléphone</Manque>}.
+        L’envoi du formulaire sera actif à la mise en ligne du site.
       </p>
     )
   }

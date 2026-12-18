@@ -1,10 +1,9 @@
 ---
 page: boisChauffage
 ordre: 5
-icone: bois
 surtitre: Bois de chauffage
-resume: Nous proposons aussi du bois de chauffage.
-intro: TFBS propose aussi du bois de chauffage, à Arzal.
+resume: Pour votre poêle ou votre cheminée.
+intro: TFBS propose aussi du bois de chauffage. Essences, longueurs et prix sur demande.
 photo: null
 blocs:
   surtitre: Le bois

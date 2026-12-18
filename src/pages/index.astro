@@ -1,20 +1,17 @@
 ---
 /**
- * Accueil (maquettes 1 et 4, plan-site.md) : bandeau photo, métiers (broyage en tête), façon de travailler,
- * « Vous êtes », matériel, un chantier en images, zone, bande devis. Pas de bloc avis ni références :
- * il n'y en a pas encore, et on n'en invente pas.
+ * Accueil (refonte du 18/12/2026, demandes d'Ewan) : bandeau photo « Travaux forestiers dans le Grand Ouest »,
+ * bande qui défile, 5 prestations, devis sur visite, pour qui, chantier en images, matériel et zone, bande devis.
+ * Peu de texte, des photos différentes à chaque bloc. Pas d'avis ni de références : on n'en invente pas.
  */
 import { getCollection } from 'astro:content';
 import photoBandeau from '../assets/photos/porteur-forestier-grue-chargement-grumes.jpg';
-import photoMethode from '../assets/photos/demontage-pin-grue-entre-maisons.jpg';
-import AConfirmer from '../components/AConfirmer.astro';
+import photoDeroule from '../assets/photos/grimpeur-elagueur-pin-lierre.jpg';
 import BandeauDevis from '../components/BandeauDevis.astro';
 import Bouton from '../components/Bouton.astro';
 import CarteMetier from '../components/CarteMetier.astro';
-import Communes from '../components/Communes.astro';
-import EmplacementPhoto from '../components/EmplacementPhoto.astro';
-import Etapes from '../components/Etapes.astro';
-import Manque from '../components/Manque.astro';
+import Deroule from '../components/Deroule.astro';
+import Icone from '../components/Icone.astro';
 import Photo from '../components/Photo.astro';
 import TitreSection from '../components/TitreSection.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -24,26 +21,16 @@ import { lien } from '../lib/lien';
 import { pages } from '../lib/pages';
 
 const page = pages.accueil;
-const metiers = (await getCollection('metiers', ({ data }) => data.page !== 'boisChauffage')).sort(
-  (a, b) => a.data.ordre - b.data.ordre,
-);
+const metiers = (await getCollection('metiers')).sort((a, b) => a.data.ordre - b.data.ordre);
 const profilsPros = (await getCollection('profils', ({ data }) => data.page !== 'particuliers')).sort(
   (a, b) => a.data.ordre - b.data.ordre,
 );
-const machines = (await getCollection('materiel', ({ id }) => id !== 'equipement-grimpe')).sort(
-  (a, b) => a.data.ordre - b.data.ordre,
-);
+const machines = (await getCollection('materiel')).sort((a, b) => a.data.ordre - b.data.ordre);
 const chantier = (await getCollection('realisations', ({ data }) => data.accordClient || apercu))[0];
-
-const methode = [
-  { titre: 'Échange et devis', texte: 'Vous décrivez le chantier, photos à l’appui, et recevez un devis.' },
-  { titre: 'Matériel adapté', texte: 'Broyeur, porteur ou grue selon le chantier.' },
-  { titre: 'Terrain rendu propre', texte: 'Le chantier se termine quand le terrain est net.' },
-];
+const defilant = ['Broyage forestier', 'Abattage', 'Débardage', 'Démontage', 'Élagage', 'Bois de chauffage'];
 ---
 
 <BaseLayout page={page}>
-  <!-- Bandeau : photo du porteur forestier, comme la maquette. Vidéo du broyeur quand elle existera. -->
   <section class="bandeau fond-fonce" data-parallaxe="fond">
     <Photo
       src={photoBandeau}
@@ -53,15 +40,11 @@ const methode = [
       prioritaire
     />
     <div class="bandeau-voile" aria-hidden="true"></div>
-    <div class="conteneur relative pb-10 pt-16 sm:pt-24 lg:pb-12 lg:pt-28">
-      <h1>
-        <span class="surtitre block max-w-2xl">{page.h1}</span>
-        <span class="titre-1 mt-5 block text-sciure">Gros chantiers. <br />Terrain net.</span>
-      </h1>
-      <AConfirmer texte="positionnement « Gros chantiers. Terrain net. » à valider (point ouvert n°2)" />
+    <div class="conteneur relative pb-10 pt-20 sm:pt-28 lg:pb-12 lg:pt-36">
+      <h1 class="titre-accueil text-sciure">Travaux forestiers <br />dans le {entreprise.zone.formule}</h1>
       <p class="chapo mt-6 max-w-xl text-sciure/90">
-        Broyage forestier, abattage et débardage, abattage par démontage et élagage. Pour les collectivités, les
-        entreprises et les grands terrains.
+        Broyage forestier, abattage, débardage, démontage et élagage. Pour les collectivités, les entreprises et les
+        grands terrains.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
         <Bouton href={lien(pages.devis.chemin)} large>Demander un devis</Bouton>
@@ -69,167 +52,130 @@ const methode = [
           {chantier ? 'Voir nos chantiers' : 'Voir le matériel'}
         </Bouton>
       </div>
-      <ul class="confiance mt-14 flex flex-wrap gap-x-10 gap-y-3 border-t border-sciure/25 pt-6">
-        <li>Créée en {entreprise.anneeCreation}</li>
-        <li>Basée à {entreprise.commune} ({entreprise.numeroDepartement})</li>
-        <li>Intervention en {entreprise.zone.formule}</li>
-        <AConfirmer texte="« Intervention en Bretagne Sud » : formule de zone à valider (point ouvert n°3)" />
-        {
-          apercu && (
-            <li>
-              <Manque>Devis sur visite ?</Manque>
-            </li>
-          )
-        }
+      <ul class="confiance mt-14 flex flex-wrap items-center gap-x-10 gap-y-3 border-t border-sciure/25 pt-6">
+        <li>{entreprise.zone.regions.join(' et ')}</li>
+        <li>Devis sur visite du terrain</li>
+        <li>
+          <a href={lien(pages.devis.chemin)} class="confiance-lien">
+            Parlons de votre chantier <Icone nom="fleche" class="size-4" />
+          </a>
+        </li>
       </ul>
     </div>
   </section>
 
+  <div class="defilant bg-orange-chantier py-4 text-vert-foret" aria-hidden="true">
+    {
+      [0, 1].map(() => (
+        <ul class="defilant-piste">
+          {defilant.map((mot) => (
+            <li class="defilant-mot">
+              {mot}
+              <span class="defilant-carre" />
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+
   <section class="section">
     <div class="conteneur">
-      <TitreSection
-        surtitre="Prestations"
-        titre="Quatre métiers, du broyage à l’élagage"
-        intro="Du broyage forestier au démontage d’arbres délicats, TFBS prend en charge le chantier jusqu’au terrain propre."
-      />
-      <ul class="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4" data-cascade>
-        {metiers.map((metier) => <CarteMetier metier={metier} vedette={metier.data.page === 'broyage'} />)}
+      <h2 class="titre-2" data-apparition>Prestations</h2>
+      <ul class="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5" data-cascade>
+        {metiers.map((metier, index) => <CarteMetier metier={metier} numero={index + 1} />)}
       </ul>
-      <p class="mt-8 text-[0.9375rem]">
-        Nous proposons aussi du <a href={lien(pages.boisChauffage.chemin)} class="lien-texte">bois de chauffage</a>.
-      </p>
     </div>
   </section>
 
   <section class="section bg-sable">
-    <div class="conteneur grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-      <div class="overflow-hidden" data-parallaxe="cadre">
+    <div class="conteneur grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div class="overflow-hidden" data-parallaxe="cadre" data-revele>
         <Photo
-          src={photoMethode}
-          alt="Démontage d’un grand pin à la grue entre deux maisons"
-          sizes="(min-width: 75rem) 34rem, (min-width: 64rem) 45vw, 100vw"
+          src={photoDeroule}
+          alt="Grimpeur-élagueur encordé sur un pin couvert de lierre"
+          sizes="(min-width: 75rem) 30rem, (min-width: 64rem) 40vw, 100vw"
           class="aspect-[4/5] w-full object-cover"
         />
       </div>
-      <div>
-        <TitreSection surtitre="Notre façon de travailler" titre="Un chantier préparé, un terrain rendu propre" />
-        <Etapes etapes={methode} variante="clair" />
-        <AConfirmer texte="visite sur place avant chaque devis ? (la maquette disait « On vient voir le terrain avant de chiffrer »)" />
-        <div class="mt-10">
-          <Bouton href={lien(pages.devis.chemin)} variante="foret" large>Parler de votre chantier</Bouton>
-        </div>
-      </div>
+      <Deroule />
     </div>
   </section>
 
   <section class="section">
     <div class="conteneur">
-      <TitreSection surtitre="Vous êtes" titre="Des chantiers pour les pros et les grands terrains" />
-      <ul class="mt-10 grid gap-8 md:grid-cols-3" data-cascade>
+      <TitreSection surtitre="Vous êtes" titre="Collectivités, entreprises, agriculteurs" />
+      <ul class="mt-10 grid gap-4 md:grid-cols-3" data-cascade>
         {
           profilsPros.map(({ data: profil }) => (
-            <li class="relative border-t-[3px] border-vert-foret pt-5">
+            <li class="profil">
               <h3 class="titre-3">
-                <a href={lien(pages[profil.page].chemin)} class="lien-carte">
+                <a href={lien(pages[profil.page].chemin)} class="profil-lien">
                   {profil.titreCourt}
                 </a>
               </h3>
-              <p class="mt-2 text-[0.9375rem]">{profil.resume}</p>
-              <p class="lien-fleche mt-4" aria-hidden="true">
-                En savoir plus →
-              </p>
+              <Icone nom="fleche" class="profil-fleche size-6" />
             </li>
           ))
         }
       </ul>
-      <p class="mt-10 text-[0.9375rem]">
+      <p class="mt-8 text-[0.9375rem]">
         Vous êtes un particulier ? <a href={lien(pages.particuliers.chemin)} class="lien-texte">Élagage, démontage, bois de chauffage</a>.
       </p>
     </div>
   </section>
 
-  <section class="section bg-sable">
-    <div class="conteneur">
-      <div class="flex flex-wrap items-end justify-between gap-6">
-        <TitreSection surtitre="Le matériel" titre="Des machines pour les gros chantiers" />
-        <a href={lien(pages.materiel.chemin)} class="lien-fleche">Tout le matériel →</a>
-      </div>
-      <ul class="mt-10 grid gap-6 md:grid-cols-3" data-cascade>
-        {
-          machines.map(({ data: machine }) => (
-            <li class="flex flex-col border border-trait bg-white">
-              {machine.photo ? (
-                <Photo
-                  src={machine.photo.src}
-                  alt={machine.photo.alt}
-                  sizes="(min-width: 75rem) 24rem, (min-width: 48rem) 33vw, 100vw"
-                  class="aspect-[4/3] w-full object-cover"
-                />
-              ) : (
-                machine.photoManquante && <EmplacementPhoto libelle={machine.photoManquante} />
-              )}
-              <div class="p-6">
-                <h3 class="titre-3">{machine.nom}</h3>
-                <p class="mt-2 text-[0.9375rem]">{machine.role}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
   {
     chantier && (
-      <section class="section">
+      <section class="section bg-sable">
         <div class="conteneur">
           <div class="flex flex-wrap items-end justify-between gap-6">
-            <TitreSection surtitre="Réalisations" titre="Un chantier en images" />
+            <TitreSection surtitre="Réalisations" titre={chantier.data.titre} />
             <a href={lien(`${pages.realisations.chemin}${chantier.id}/`)} class="lien-fleche">
               Voir le chantier →
             </a>
           </div>
-          <ul class="mt-10 grid gap-6 sm:grid-cols-3" data-cascade>
+          <ul class="mt-10 grid gap-4 sm:grid-cols-3 sm:gap-6">
             {chantier.data.photos
               .filter((photo) => photo.accueil)
               .map((photo) => (
-                <li>
-                  <figure>
-                    <Photo
-                      src={photo.src}
-                      alt={photo.alt}
-                      sizes="(min-width: 75rem) 24rem, (min-width: 40rem) 33vw, 100vw"
-                      class="aspect-[4/5] w-full object-cover"
-                    />
-                    <figcaption class="mt-3 text-[0.9375rem] font-bold text-vert-foret">{photo.legende}</figcaption>
-                  </figure>
+                <li class="overflow-hidden" data-revele>
+                  <Photo
+                    src={photo.src}
+                    alt={photo.alt}
+                    sizes="(min-width: 75rem) 24rem, (min-width: 40rem) 33vw, 100vw"
+                    class="aspect-[4/5] w-full object-cover"
+                  />
                 </li>
               ))}
           </ul>
-          <p class="mt-6 font-libelle text-[0.9375rem] font-semibold tracking-wide">
-            {chantier.data.titre} · {chantier.data.commune ?? <Manque>Commune</Manque>}
-          </p>
         </div>
       </section>
     )
   }
 
-  <section class="section fond-fonce">
-    <div class="conteneur grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+  <section class="section">
+    <div class="conteneur grid gap-14 lg:grid-cols-2 lg:gap-20">
       <div>
-        <TitreSection surtitre="Zone d’intervention" titre={`Depuis ${entreprise.commune}, en ${entreprise.zone.formule}`}>
-          <p class="chapo mt-4">
-            TFBS est basée à {entreprise.commune}, dans le {entreprise.departement}.
-          </p>
-        </TitreSection>
-        <AConfirmer texte="départements et rayon d’intervention ; déplacement plus loin pour un gros chantier ? (point ouvert n°3)" />
+        <TitreSection surtitre="Le matériel" titre="Des machines pour les gros chantiers" />
+        <ul class="machines mt-8" data-cascade>
+          {machines.map(({ data: machine }) => <li>{machine.nom}</li>)}
+        </ul>
+        <p class="mt-4 text-sm text-texte/75">Liste non exhaustive.</p>
+        <a href={lien(pages.materiel.chemin)} class="lien-fleche mt-6">Tout le matériel →</a>
+      </div>
+      <div>
+        <TitreSection surtitre="Zone d’intervention" titre={`Le ${entreprise.zone.formule}`} />
+        <ul class="regions mt-8" data-cascade>
+          {entreprise.zone.regions.map((region) => <li>{region}</li>)}
+        </ul>
+        <p class="mt-6 max-w-md">Votre chantier est un peu plus loin ? Demandez-nous, nous vous dirons si nous pouvons venir.</p>
         <a href={lien(pages.zone.chemin)} class="lien-fleche mt-6">Notre zone d’intervention →</a>
       </div>
-      <Communes />
     </div>
   </section>
 
-  <BandeauDevis texte="Décrivez-le en quelques minutes, photos à l’appui." />
+  <BandeauDevis texte="Décrivez-le en quelques minutes, photos à l’appui : nous venons voir le terrain." />
 </BaseLayout>
 
 <style>
@@ -247,6 +193,17 @@ const methode = [
     object-fit: cover;
     object-position: 70% 50%;
   }
+  /* Léger zoom arrière de la photo à l'arrivée : la photo est là dès le début, rien n'est retardé. */
+  @media (prefers-reduced-motion: no-preference) {
+    .bandeau :global(.bandeau-photo) {
+      animation: zoom-arriere 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+  }
+  @keyframes zoom-arriere {
+    from {
+      scale: 1.1;
+    }
+  }
   /* Voile vert forêt sous le texte : lisible sur la photo, la machine reste visible à droite. */
   .bandeau-voile {
     position: absolute;
@@ -254,29 +211,115 @@ const methode = [
     z-index: -1;
     background:
       linear-gradient(180deg, transparent 55%, rgb(20 37 28 / 0.85) 100%),
-      linear-gradient(90deg, rgb(20 37 28 / 0.94) 0%, rgb(20 37 28 / 0.78) 45%, rgb(20 37 28 / 0.3) 100%);
+      linear-gradient(90deg, rgb(20 37 28 / 0.92) 0%, rgb(20 37 28 / 0.7) 45%, rgb(20 37 28 / 0.15) 100%);
     @media (width < 48rem) {
-      background: linear-gradient(180deg, rgb(20 37 28 / 0.6) 0%, rgb(20 37 28 / 0.88) 55%, rgb(20 37 28 / 0.96) 100%);
+      background: linear-gradient(180deg, rgb(20 37 28 / 0.55) 0%, rgb(20 37 28 / 0.85) 55%, rgb(20 37 28 / 0.95) 100%);
     }
+  }
+  .titre-accueil {
+    font-size: clamp(2.625rem, 1.5rem + 4.6vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
   }
   .confiance {
     font-family: var(--font-libelle);
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 1.0625rem;
     letter-spacing: 0.03em;
     color: var(--color-sciure);
   }
-  .lien-carte {
+  .confiance li:not(:last-child) {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .confiance li:not(:last-child)::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: var(--color-orange-chantier);
+  }
+  .confiance-lien {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-orange-chantier);
+    text-decoration: none;
+  }
+  .confiance-lien:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .defilant-mot {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    font-family: var(--font-libelle);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .defilant-carre {
+    width: 0.625rem;
+    height: 0.625rem;
+    background-color: var(--color-vert-foret);
+  }
+
+  /* Profils : grandes lignes cliquables. */
+  .profil {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem 0.25rem 1.5rem 0;
+    border-top: 3px solid var(--color-vert-foret);
+    transition: padding-left 0.3s ease-out;
+  }
+  .profil:hover {
+    padding-left: 0.75rem;
+  }
+  .profil-lien {
     color: inherit;
     text-decoration: none;
   }
-  .lien-carte::after {
+  .profil-lien::after {
     content: '';
     position: absolute;
     inset: 0;
   }
-  .lien-carte:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
+  .profil :global(.profil-fleche) {
+    color: var(--color-orange-texte);
+    transition: translate 0.3s ease-out;
+  }
+  .profil:hover :global(.profil-fleche) {
+    translate: 0.375rem 0;
+  }
+
+  /* Matériel et régions : gros mots, carré orange. */
+  .machines li,
+  .regions li {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--color-trait);
+    color: var(--color-vert-foret);
+    font-weight: 800;
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
+    letter-spacing: -0.01em;
+  }
+  .machines li::before,
+  .regions li::before {
+    content: '';
+    flex-shrink: 0;
+    width: 0.625rem;
+    height: 0.625rem;
+    background-color: var(--color-orange-chantier);
+  }
+  .regions li {
+    font-size: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
   }
 </style>

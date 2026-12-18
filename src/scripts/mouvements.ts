@@ -40,15 +40,20 @@ function apparitions() {
   });
 }
 
-function icones() {
-  for (const trace of document.querySelectorAll<SVGPathElement>('.icone-metier path')) {
-    if (!sousLaLigne(trace)) continue;
-    // Les tracés ont pathLength="1" : le trait se dessine de 0 à 1.
-    gsap.fromTo(
-      trace,
-      { strokeDasharray: 1, strokeDashoffset: 1 },
-      { strokeDashoffset: 0, duration: 1.2, ease: 'power1.inOut', delay: 0.15, scrollTrigger: { trigger: trace, start: DEBUT, once: true } },
-    );
+/**
+ * Photos qui se dévoilent : le cadre s'ouvre de bas en haut pendant que la photo dézoome.
+ * Le cadre reste dans la page (seul son contenu est masqué) : rien ne bouge autour.
+ */
+function revelations() {
+  const cadres = [...document.querySelectorAll<HTMLElement>('[data-revele]')].filter(sousLaLigne);
+  for (const cadre of cadres) {
+    const image = cadre.querySelector('img');
+    const chrono = gsap.timeline({ scrollTrigger: { trigger: cadre, start: 'top 88%', once: true } });
+    chrono.fromTo(cadre, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.inOut', clearProps: 'clipPath' });
+    // Les photos à parallaxe ont déjà leur propre échelle : on ne la touche pas.
+    if (image && !cadre.hasAttribute('data-parallaxe')) {
+      chrono.fromTo(image, { scale: 1.25 }, { scale: 1, duration: 1.4, ease: 'power3.out', clearProps: 'scale' }, 0);
+    }
   }
 }
 
@@ -100,6 +105,6 @@ export function lancer() {
     parallaxe();
   }
   apparitions();
-  icones();
+  revelations();
   compteurs();
 }

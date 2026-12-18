@@ -23,7 +23,7 @@ export function ficheEntreprise(): Objet {
     alternateName: entreprise.nomComplet,
     legalName: legal.denomination,
     description:
-      'Entreprise de travaux forestiers à Arzal (Morbihan) : broyage forestier, abattage et débardage, abattage par démontage, élagage, bois de chauffage.',
+      'Entreprise de travaux forestiers du Grand Ouest (Bretagne, Pays de la Loire) : broyage forestier, abattage et débardage, abattage par démontage, élagage, bois de chauffage.',
     url: urlAbsolue(''),
     logo: urlAbsolue('logo-tfbs-1024.png'),
     image: urlAbsolue('og-image-1200x630.png'),
@@ -38,7 +38,7 @@ export function ficheEntreprise(): Objet {
       addressRegion: entreprise.region,
       addressCountry: entreprise.pays,
     },
-    areaServed: entreprise.zone.departements.map((nom) => ({ '@type': 'AdministrativeArea', name: nom })),
+    areaServed: entreprise.zone.regions.map((nom) => ({ '@type': 'AdministrativeArea', name: nom })),
     sameAs: entreprise.reseaux.map((reseau) => reseau.url),
   });
 }
@@ -86,6 +86,6 @@ export function service(page: Page): Objet {
     description: page.description,
     url: urlAbsolue(page.chemin),
     provider: { '@id': ID_ENTREPRISE },
-    areaServed: entreprise.zone.departements.map((nom) => ({ '@type': 'AdministrativeArea', name: nom })),
+    areaServed: entreprise.zone.regions.map((nom) => ({ '@type': 'AdministrativeArea', name: nom })),
   };
 }

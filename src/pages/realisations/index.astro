@@ -6,7 +6,6 @@
 import { getCollection } from 'astro:content';
 import BandeauDevis from '../../components/BandeauDevis.astro';
 import BandeauPage from '../../components/BandeauPage.astro';
-import Manque from '../../components/Manque.astro';
 import Photo from '../../components/Photo.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { apercu } from '../../lib/apercu';
@@ -22,7 +21,7 @@ const chantiers = await getCollection('realisations', ({ data }) => data.accordC
     page={page}
     ariane={[page]}
     surtitre="Réalisations"
-    intro="Des chantiers de TFBS en images : ce qu’il y avait à faire, comment, avec quelles machines."
+    intro="Nos chantiers en images."
   />
 
   <section class="section">
@@ -32,26 +31,22 @@ const chantiers = await getCollection('realisations', ({ data }) => data.accordC
           <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" data-cascade>
             {chantiers.map((chantier) => (
               <li class="relative">
-                <Photo
-                  src={chantier.data.couverture.src}
-                  alt={chantier.data.couverture.alt}
-                  sizes="(min-width: 75rem) 24rem, (min-width: 40rem) 50vw, 100vw"
-                  class="aspect-[4/5] w-full object-cover"
-                />
+                <div class="overflow-hidden" data-revele>
+                  <Photo
+                    src={chantier.data.couverture.src}
+                    alt={chantier.data.couverture.alt}
+                    sizes="(min-width: 75rem) 24rem, (min-width: 40rem) 50vw, 100vw"
+                    class="chantier-photo aspect-[4/5] w-full object-cover"
+                  />
+                </div>
                 <h2 class="titre-3 mt-4">
                   <a href={lien(`${page.chemin}${chantier.id}/`)} class="lien-chantier">
                     {chantier.data.titre}
                   </a>
                 </h2>
                 <p class="mt-1 font-libelle text-[0.9375rem] font-semibold tracking-wide">
-                  {chantier.data.metiers.map((cle) => pages[cle].titre).join(', ')} ·{' '}
-                  {chantier.data.commune ?? <Manque>Commune</Manque>}
+                  {[...chantier.data.metiers.map((cle) => pages[cle].titre), chantier.data.commune].filter(Boolean).join(' · ')}
                 </p>
-                {!chantier.data.accordClient && (
-                  <p class="mt-2 text-sm" data-manque="Accord du client">
-                    [Visible dans l’aperçu seulement : accord du client à obtenir.]
-                  </p>
-                )}
               </li>
             ))}
           </ul>
@@ -85,6 +80,12 @@ const chantiers = await getCollection('realisations', ({ data }) => data.accordC
     content: '';
     position: absolute;
     inset: 0;
+  }
+  li:hover :global(.chantier-photo) {
+    scale: 1.04;
+  }
+  :global(.chantier-photo) {
+    transition: scale 0.6s ease-out;
   }
   .lien-chantier:hover {
     text-decoration: underline;

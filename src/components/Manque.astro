@@ -1,17 +1,12 @@
 ---
 /**
- * Information que Nicolas n'a pas encore donnée : affiche « [Téléphone] » surligné.
- * Exprès dans l'aperçu, pour que Nicolas voie ce qui manque. La construction de la version finale
- * liste chaque occurrence (attribut data-manque) : il ne doit plus en rester à la mise en ligne.
+ * Information que Nicolas n'a pas encore donnée (téléphone, e-mail…) : rien n'est affiché
+ * (décision d'Ewan du 18/12/2026 : un site qui a l'air fini, sans crochets), mais une marque invisible reste
+ * dans la page. La construction liste chaque marque, et `npm run build:final` refuse tant qu'il en reste.
  *
  *   <Manque>Téléphone</Manque>
  */
-interface Props {
-  /** Classes en plus, si besoin. */
-  class?: string;
-}
-const { class: classe } = Astro.props;
 const libelle = (await Astro.slots.render('default')).trim();
 ---
 
-<span class:list={['manque', classe]} data-manque={libelle}>[{libelle}]</span>
+<span hidden data-manque={libelle}></span>

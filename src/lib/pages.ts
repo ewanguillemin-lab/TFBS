@@ -22,70 +22,69 @@ export const pages = {
   accueil: {
     chemin: '',
     titre: 'Accueil',
-    title: 'TFBS, broyage forestier et travaux forestiers à Arzal (56)',
+    title: 'TFBS, travaux forestiers en Bretagne et Pays de la Loire',
     description:
-      'TFBS, entreprise de travaux forestiers à Arzal (Morbihan) : broyage forestier, abattage et débardage, abattage par démontage, élagage.',
-    // La page d'accueil compose son H1 en deux lignes (voir plan-site.md) : ce texte + « Gros chantiers. Terrain net. »
-    h1: 'TFBS, broyage forestier et travaux forestiers à Arzal, Morbihan',
+      'TFBS, entreprise de travaux forestiers du Grand Ouest : broyage forestier, abattage, débardage, démontage et élagage. Devis sur visite.',
+    h1: 'Travaux forestiers dans le Grand Ouest',
   },
 
   // Prestations, dans l'ordre de priorité de l'activité (broyage en tête, bois de chauffage en dernier).
   broyage: {
     chemin: 'broyage-forestier/',
     titre: 'Broyage forestier',
-    title: 'Broyage forestier dans le Morbihan, près d’Arzal | TFBS',
+    title: 'Broyage forestier en Bretagne et Pays de la Loire | TFBS',
     description:
-      'Broyage forestier de friches, parcelles et bords de champs dans le Morbihan. TFBS, travaux forestiers à Arzal, pour les pros et les grands terrains.',
-    h1: 'Broyage forestier dans le Morbihan, autour d’Arzal',
+      'Broyage forestier de friches, parcelles, haies et souches en Bretagne et Pays de la Loire. TFBS, pour les pros et les grands terrains.',
+    h1: 'Broyage forestier dans le Grand Ouest',
   },
   abattageDebardage: {
     chemin: 'abattage-debardage/',
     titre: 'Abattage et débardage',
-    title: 'Abattage et débardage de bois, Morbihan | TFBS',
+    title: 'Abattage et débardage de bois, Grand Ouest | TFBS',
     description:
-      'Abattage d’arbres et débardage au porteur forestier à grue dans le Morbihan. TFBS, entreprise de travaux forestiers à Arzal.',
-    h1: 'Abattage et débardage de bois dans le Morbihan',
+      'Abattage d’arbres et débardage au porteur forestier à grue en Bretagne et Pays de la Loire. TFBS, entreprise de travaux forestiers.',
+    h1: 'Abattage et débardage de bois',
   },
   demontage: {
     chemin: 'abattage-par-demontage/',
     titre: 'Abattage par démontage',
-    title: 'Abattage par démontage d’arbres, Morbihan | TFBS',
+    title: 'Abattage par démontage d’arbres, Grand Ouest | TFBS',
     description:
-      'Démontage d’arbres délicats près d’une maison, d’une route ou d’une ligne, pièce par pièce, à la grue si besoin. TFBS, Arzal (Morbihan).',
+      'Démontage d’arbres délicats près d’une maison, d’une route ou d’une ligne, pièce par pièce, à la grue si besoin. TFBS, Grand Ouest.',
     h1: 'Démontage d’arbres délicats, avec grue si besoin',
   },
   elagage: {
     chemin: 'elagage/',
     titre: 'Élagage',
-    title: 'Élagage d’arbres à Arzal et alentours | TFBS',
+    title: 'Élagage d’arbres par grimpeur-élagueur | TFBS',
     description:
-      'Élagage d’arbres par grimpeur-élagueur à Arzal et alentours : taille, réduction, mise en sécurité. TFBS, entreprise de travaux forestiers (56).',
-    h1: 'Élagage d’arbres à Arzal et alentours',
+      'Élagage d’arbres par grimpeur-élagueur en Bretagne et Pays de la Loire : taille, réduction, mise en sécurité. TFBS, travaux forestiers.',
+    h1: 'Élagage d’arbres par grimpeur-élagueur',
   },
   boisChauffage: {
     chemin: 'bois-de-chauffage/',
     titre: 'Bois de chauffage',
-    title: 'Bois de chauffage à Arzal (56) | TFBS',
+    title: 'Bois de chauffage | TFBS travaux forestiers',
     description:
-      'Bois de chauffage à Arzal (Morbihan) par TFBS, entreprise de travaux forestiers. Essences, longueurs et prix au m³ sur demande.',
-    h1: 'Bois de chauffage à Arzal',
+      'Bois de chauffage par TFBS, entreprise de travaux forestiers du Grand Ouest. Essences, longueurs et prix sur demande.',
+    h1: 'Bois de chauffage',
   },
 
   // Vous êtes
   collectivites: {
     chemin: 'collectivites/',
     titre: 'Collectivités',
-    title: 'Travaux forestiers pour les collectivités, Morbihan | TFBS',
+    title: 'Travaux forestiers pour les collectivités | TFBS',
     description:
-      'Travaux forestiers pour les communes et collectivités du Morbihan : bords de route, chemins, terrains communaux. TFBS, Arzal.',
+      'Travaux forestiers pour les communes et collectivités de Bretagne et Pays de la Loire : bords de route, chemins, terrains communaux.',
     h1: 'Travaux forestiers pour les communes et collectivités',
   },
   entreprises: {
     chemin: 'entreprises/',
     titre: 'Entreprises et BTP',
-    title: 'Sous-traitance broyage et abattage, Morbihan | TFBS',
+    title: 'Sous-traitance broyage et abattage, Grand Ouest | TFBS',
     description:
-      'Sous-traitance de broyage forestier et d’abattage pour les entreprises et le BTP : préparation de terrains avant travaux. TFBS, Arzal (Morbihan).',
+      'Sous-traitance de broyage forestier et d’abattage pour les entreprises et le BTP : terrains préparés avant travaux. TFBS, Grand Ouest.',
     h1: 'Sous-traitance de broyage et d’abattage',
   },
   agriculteursForestiers: {
@@ -93,49 +92,48 @@ export const pages = {
     titre: 'Agriculteurs et forestiers',
     title: 'Broyage et débardage pour agriculteurs et forestiers | TFBS',
     description:
-      'Broyage et débardage pour agriculteurs et propriétaires forestiers : réouverture de parcelles, haies et bords de champs. TFBS, Arzal (56).',
+      'Broyage et débardage pour agriculteurs et propriétaires forestiers : réouverture de parcelles, haies et bords de champs. TFBS, Grand Ouest.',
     h1: 'Broyage et débardage pour agriculteurs et forestiers',
   },
   particuliers: {
     chemin: 'particuliers/',
     titre: 'Particuliers',
-    title: 'Élagage et abattage pour particuliers, Arzal | TFBS',
+    title: 'Élagage et abattage pour les particuliers | TFBS',
     description:
-      'Élagage, abattage par démontage et bois de chauffage pour les particuliers autour d’Arzal. TFBS, entreprise de travaux forestiers.',
+      'Élagage, abattage par démontage et bois de chauffage pour les particuliers. TFBS, entreprise de travaux forestiers du Grand Ouest.',
     h1: 'Élagage, abattage et bois de chauffage pour les particuliers',
   },
 
   materiel: {
     chemin: 'materiel/',
     titre: 'Matériel',
-    title: 'Notre matériel forestier, broyeur et porteur | TFBS',
+    title: 'Le matériel forestier de TFBS, broyeur et porteur',
     description:
-      'Le matériel de TFBS pour les chantiers forestiers : broyeur forestier, porteur forestier à grue, équipement de grimpe. Travaux forestiers à Arzal.',
-    h1: 'Notre matériel forestier',
+      'Le matériel des chantiers TFBS : broyeur forestier, porteur forestier à grue, grue de levage, équipement de grimpe.',
+    h1: 'Le matériel de nos chantiers',
   },
   realisations: {
     chemin: 'realisations/',
     titre: 'Réalisations',
-    title: 'Nos chantiers forestiers dans le Morbihan | TFBS',
+    title: 'Nos chantiers forestiers en images | TFBS',
     description:
-      'Chantiers forestiers réalisés par TFBS dans le Morbihan : broyage, abattage, débardage, démontage d’arbres. Photos et détails de chaque chantier.',
-    // brief-site.md propose « Nos chantiers en chiffres » : à reprendre quand les chiffres des chantiers seront connus.
+      'Chantiers forestiers réalisés par TFBS : broyage, abattage, débardage, démontage d’arbres. Photos et détails de chaque chantier.',
     h1: 'Nos chantiers forestiers',
   },
   zone: {
     chemin: 'zone-intervention/',
     titre: 'Zone d’intervention',
-    title: 'Zone d’intervention : Morbihan et alentours | TFBS',
+    title: 'Zone d’intervention : le Grand Ouest | TFBS',
     description:
-      'TFBS intervient depuis Arzal dans le Morbihan et alentours pour le broyage forestier, l’abattage, le débardage et l’élagage.',
-    h1: 'Nos interventions dans le Morbihan et alentours',
+      'TFBS intervient en Bretagne et en Pays de la Loire pour le broyage forestier, l’abattage, le débardage, le démontage et l’élagage.',
+    h1: 'Nos interventions dans le Grand Ouest',
   },
   entreprise: {
     chemin: 'entreprise/',
     titre: 'L’entreprise',
-    title: 'TFBS, entreprise de travaux forestiers à Arzal',
+    title: 'TFBS, entreprise de travaux forestiers du Grand Ouest',
     description:
-      'TFBS, entreprise de travaux forestiers créée en 2019 à Arzal (Morbihan), dirigée par Nicolas Robert : broyage, abattage, débardage, élagage.',
+      'TFBS, Travaux Forestiers Bretagne Sud : entreprise de travaux forestiers créée en 2019, dirigée par Nicolas Robert. Broyage, abattage, élagage.',
     h1: 'TFBS, entreprise de travaux forestiers',
   },
   devis: {
@@ -143,15 +141,15 @@ export const pages = {
     titre: 'Demande de devis',
     title: 'Demande de devis chantier forestier | TFBS',
     description:
-      'Décrivez votre chantier forestier en quelques minutes, photos à l’appui : broyage, abattage, débardage, démontage, élagage. TFBS, Arzal (56).',
+      'Décrivez votre chantier forestier en quelques minutes, photos à l’appui : broyage, abattage, débardage, démontage, élagage. Devis sur visite.',
     h1: 'Votre devis chantier',
   },
   contact: {
     chemin: 'contact/',
     titre: 'Contact',
-    title: 'Contacter TFBS, travaux forestiers à Arzal (56)',
+    title: 'Contacter TFBS, travaux forestiers',
     description:
-      'Contacter TFBS, entreprise de travaux forestiers à Arzal (Morbihan) : téléphone, e-mail et demande de devis pour vos chantiers.',
+      'Contacter TFBS, entreprise de travaux forestiers du Grand Ouest : demande de devis en ligne, photos de votre chantier à l’appui.',
     h1: 'Contacter TFBS',
   },
   merci: {
@@ -181,7 +179,7 @@ export const pages = {
 
 export type CleDePage = keyof typeof pages;
 
-/** Les 4 métiers mis en avant (menu, accueil). Le bois de chauffage reste à part, discret. */
+/** Les 4 métiers principaux (menu). Le bois de chauffage vient en dernier, à part. */
 export const metiers: readonly Page[] = [pages.broyage, pages.abattageDebardage, pages.demontage, pages.elagage];
 
 /** Les profils « Vous êtes », pros d'abord, particuliers en dernier. */

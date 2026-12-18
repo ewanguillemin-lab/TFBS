@@ -1,0 +1,61 @@
+---
+/**
+ * « Comment ça se passe » : contact, visite du terrain et devis, chantier (devis sur visite, Ewan le 18/12/2026).
+ * Remplace les blocs « Ils nous font confiance » des pages « Vous êtes » : il pousse le visiteur à appeler.
+ */
+import { lien } from '../lib/lien';
+import { pages } from '../lib/pages';
+import Bouton from './Bouton.astro';
+
+interface Props {
+  titre?: string;
+}
+
+const { titre = 'Devis sur visite' } = Astro.props;
+const etapes = [
+  { titre: 'Vous nous contactez', texte: 'Par téléphone ou en ligne, photos du terrain à l’appui.' },
+  { titre: 'Nous venons voir le terrain', texte: 'Puis vous recevez votre devis.' },
+  { titre: 'Nous réalisons le chantier', texte: 'Avec le matériel adapté, jusqu’au terrain propre.' },
+];
+---
+
+<div>
+  <header data-apparition>
+    <p class="surtitre">Comment ça se passe</p>
+    <h2 class="titre-2 mt-3">{titre}</h2>
+  </header>
+  <ol class="mt-10 grid gap-8 md:grid-cols-3 md:gap-6" data-cascade>
+    {
+      etapes.map((etape, index) => (
+        <li class="etape">
+          <span class="etape-numero" aria-hidden="true">
+            {index + 1}
+          </span>
+          <h3 class="titre-3 mt-4">{etape.titre}</h3>
+          <p class="mt-1.5 text-[0.9375rem]">{etape.texte}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="mt-10" data-apparition>
+    <Bouton href={lien(pages.devis.chemin)} variante="foret" large>Parler de votre chantier</Bouton>
+  </div>
+</div>
+
+<style>
+  .etape {
+    padding-top: 1.25rem;
+    border-top: 3px solid var(--color-vert-foret);
+  }
+  .etape-numero {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background-color: var(--color-orange-chantier);
+    color: var(--color-vert-foret);
+    font-family: var(--font-libelle);
+    font-weight: 700;
+    font-size: 1.375rem;
+  }
+</style>
